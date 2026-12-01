@@ -69,6 +69,12 @@
           <div class="report-links" id="reportLinks" hidden>
             <a id="csv" download>Measurements CSV</a><a id="map" download>Map PNG</a>
           </div>
+          <div class="card-issue" id="cardIssue" hidden>
+            <div class="section-title"><h2>Warranty card</h2>
+              <button id="issueCard" class="small">Issue card</button></div>
+            <select id="cardZones" aria-label="Inspection zone for the card"></select>
+            <select id="cards" aria-label="Open a warranty card"></select>
+          </div>
         </section>
       </aside>
     </div>
@@ -110,6 +116,27 @@
     <label>Report name<input name="name" maxlength="120" value="Refresh inspection" required></label>
     <div class="dialog-actions"><button type="button" class="cancel">Cancel</button><button class="primary" type="submit">Save report</button></div>
   </form>
+</dialog>
+<dialog id="cardDialog">
+  <div class="card-sheet">
+    <h2>Warranty card · 随屏卡</h2>
+    <p class="card-note">No photos or point-by-point readings leave the factory. Only the two evidence lines below are valid measurement proof.</p>
+    <dl id="cardIdentity" class="card-identity"></dl>
+    <table class="card-evidence">
+      <thead><tr><th>Line</th><th>Points</th><th>Dark points</th></tr></thead>
+      <tbody id="cardEvidence"></tbody>
+    </table>
+    <h3>After-sales decision</h3>
+    <p class="card-note">Pick any continuous point run inside one of the two printed ranges and the dark points you allow. The decision uses this card alone — archived photos are not opened.</p>
+    <div class="microgrid">
+      <label>First point<input id="claimStart" type="number" min="1" max="8" step="1"></label>
+      <label>Last point<input id="claimEnd" type="number" min="1" max="8" step="1"></label>
+    </div>
+    <label>Allowed dark points in that run<input id="claimAllowance" type="number" min="0" max="8" step="1" value="0"></label>
+    <p id="claimResult" class="claim-result" role="status" aria-live="polite"></p>
+    <div class="dialog-actions"><button type="button" class="cancel">Close</button>
+      <button type="button" class="primary" id="adjudicate">Adjudicate</button></div>
+  </div>
 </dialog>
 </body>
 </html>

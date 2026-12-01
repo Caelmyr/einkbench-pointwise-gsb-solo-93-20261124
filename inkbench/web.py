@@ -6,7 +6,7 @@ from flask import Blueprint, jsonify, render_template, request, send_file
 
 from image_lab.validation import Invalid
 
-from . import demo, frame, model, output, residual
+from . import card, demo, frame, model, output, residual
 from .store import Library
 
 
@@ -143,5 +143,30 @@ def install(app, root):
         settings = record["settings"]
         source, capture_path = library.paths(record, settings["capture"])
         return image_download(residual.overlay(source, capture_path, record, settings), "residual-map.png")
+
+    @desk.post("/batches/<batch_id>/reports/<report_id>/cards")
+    def issue_card(batch_id, report_id):
+        snapshot = library.report(batch_id, report_id)
+        data = body()
+        zone_index = model.number(data.get("zone"), 0, 7, "Inspection zone", True)
+        issued = card.issue(snapshot["batch"], library, zone_index, report_id)
+        _, saved = library.issue_card(batch_id, report_id, issued)
+        return jsonify(saved), 201
+
+    @desk.get("/batches/<batch_id>/cards")
+    def list_cards(batch_id):
+        return jsonify(library.cards(batch_id))
+
+    @desk.get("/batches/<batch_id>/cards/<card_id>")
+    def open_card(batch_id, card_id):
+        return jsonify(library.card(batch_id, card_id))
+
+    @desk.post("/batches/<batch_id>/cards/<card_id>/adjudicate")
+    def adjudicate_card(batch_id, card_id):
+        data = body()
+        # Only the card file is read here; photos and report images are never opened.
+        result = card.adjudicate(library.card(batch_id, card_id),
+                                 data.get("start"), data.get("end"), data.get("allowance"))
+        return jsonify(result)
 
     app.register_blueprint(desk)

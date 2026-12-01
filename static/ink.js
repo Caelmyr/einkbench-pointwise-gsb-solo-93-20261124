@@ -266,7 +266,7 @@ function showGraph() {
 }
 
 async function inspect() { await Promise.all([showImage(), measure()]); }
-async function render() { displayControls(); await inspect(); }
+async function render() { displayControls(); renderCardControls(); await inspect(); }
 
 async function selectCapture(value) {
   state.settings.capture = value || null;
@@ -398,6 +398,113 @@ el("reportForm").onsubmit = handle(async event => {
   el("reportDialog").close();
   await render();
   notice("Saved " + report.name + ".");
+});
+
+/* Warranty cards: issuance uses the saved report snapshot; the after-sales
+   dialog only ever reads card data, never a photo. */
+let cardList = [];
+
+async function refreshCards() {
+  cardList = await request(base() + "/cards");
+  options(el("cards"), cardList.map(card => [card.id, card.sample + " · " + card.zone]),
+    null, "Open a warranty card");
+}
+
+function renderCardControls() {
+  const open = state.report !== null;
+  el("cardIssue").hidden = !open;
+  if (!open) return;
+  const eligible = state.settings.zones
+    .map((zone, index) => [index, zone])
+    .filter(([, zone]) => zone.width >= 8)
+    .map(([index, zone]) => [index, `${zone.name} · ${zone.width} px wide`]);
+  options(el("cardZones"), eligible, "", "Choose an 8 px+ zone");
+  refreshCards();
+}
+
+function showCard(card) {
+  const identity = el("cardIdentity");
+  const z = card.zone;
+  const rows = [
+    ["Sample", card.sample],
+    ["Photo", `${card.capture.filename} · ${card.capture.pattern} · ${card.capture.wait} ms · trial ${card.capture.trial}`],
+    ["Zone", `${z.name} · origin ${z.origin.join(", ")} · ${z.width}×${z.height} px · row ${z.row}`],
+    ["Threshold", `${card.threshold} DN`],
+    ["Card ID", card.id],
+  ];
+  identity.replaceChildren(...rows.flatMap(([term, value]) => {
+    const dt = document.createElement("dt"); dt.textContent = term;
+    const dd = document.createElement("dd"); dd.textContent = value;
+    return [dt, dd];
+  }));
+  const body = el("cardEvidence").querySelector("tbody") || el("cardEvidence");
+  body.replaceChildren(...card.evidence.map((line, index) => {
+    const row = document.createElement("tr");
+    row.insertCell().textContent = String(index + 1);
+    row.insertCell().textContent = `${line.start}–${line.end}`;
+    row.insertCell().textContent = String(line.dark);
+    return row;
+  }));
+  const first = card.evidence[0];
+  el("claimStart").value = first.start;
+  el("claimEnd").value = first.end;
+  el("claimStart").min = el("claimEnd").min = 1;
+  el("claimStart").max = el("claimEnd").max = 8;
+  el("claimAllowance").max = first.end - first.start + 1;
+  el("claimAllowance").value = 0;
+  el("claimResult").textContent = "";
+  el("claimResult").className = "claim-result";
+  el("cardDialog").dataset.cardId = card.id;
+  el("cardDialog").showModal();
+}
+
+el("issueCard").onclick = handle(async () => {
+  if (el("cardZones").value === "") throw new Error("Choose an inspection zone at least eight pixels wide.");
+  const card = await request(base() + "/reports/" + state.report.id + "/cards", "POST",
+    {zone: Number(el("cardZones").value)});
+  await refreshCards();
+  el("cards").value = card.id;
+  showCard(card);
+  notice("Warranty card issued; the report and photos stay in the factory.");
+});
+
+el("cards").onchange = handle(async event => {
+  if (!event.target.value) return;
+  showCard(await request(base() + "/cards/" + event.target.value));
+});
+
+for (const id of ["claimStart", "claimEnd"]) {
+  el(id).onchange = () => {
+    const start = el("claimStart").valueAsNumber;
+    const end = el("claimEnd").valueAsNumber;
+    if (Number.isFinite(start) && Number.isFinite(end) && start <= end)
+      el("claimAllowance").max = end - start + 1;
+  };
+}
+
+el("adjudicate").onclick = handle(async () => {
+  const cardId = el("cardDialog").dataset.cardId;
+  const startInput = el("claimStart"), endInput = el("claimEnd"), allowanceInput = el("claimAllowance");
+  for (const input of [startInput, endInput, allowanceInput]) {
+    if (!input.value || !input.checkValidity())
+      throw new Error("Enter whole point numbers and an allowance within the run length.");
+  }
+  const result = await request(base() + "/cards/" + cardId + "/adjudicate", "POST", {
+    start: startInput.valueAsNumber, end: endInput.valueAsNumber,
+    allowance: allowanceInput.valueAsNumber,
+  });
+  const verdict = {
+    release: "RELEASE — every compatible reading is within the allowance; no return needed.",
+    claim: "CLAIM ACCEPTED — every compatible reading exceeds the allowance.",
+    return: "RETURN TO FACTORY — the card alone cannot settle this; inspect the archived photo.",
+  }[result.verdict];
+  const output = el("claimResult");
+  output.className = "claim-result " + result.verdict;
+  output.textContent = `${verdict} Determinable dark points in points ${result.run.start}–${result.run.end}: ${result.minimum_dark}–${result.maximum_dark}.`;
+});
+
+document.querySelectorAll("#cardDialog .cancel").forEach(button => {
+  button.onclick = () => button.closest("dialog").close();
 });
 
 handle(async () => {

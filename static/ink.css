@@ -78,4 +78,17 @@ dialog { width: min(440px, 94vw); border: 1px solid var(--line); border-radius: 
 dialog::backdrop { background: #213026a3; }
 dialog form { display: grid; gap: 13px; }
 .dialog-actions { display: flex; justify-content: flex-end; gap: 8px; }
+.card-issue { margin-top: 10px; display: grid; gap: 7px; padding-top: 10px; border-top: 1px solid var(--line); }
+.card-sheet { display: grid; gap: 12px; }
+.card-sheet h2, .card-sheet h3 { margin: 0; }
+.card-note { margin: 0; color: var(--quiet); font-size: .82rem; }
+.card-identity { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin: 0; font-size: .85rem; }
+.card-identity dt { color: var(--quiet); font-weight: 640; }
+.card-identity dd { margin: 0; overflow-wrap: anywhere; }
+.card-evidence th, .card-evidence td { white-space: normal; text-align: center; }
+.claim-result { min-height: 22px; margin: 0; font-weight: 680; }
+.claim-result.release { color: #1b634d; }
+.claim-result.claim { color: #941b18; }
+.claim-result.return { color: #8a5a17; }
+#cardDialog { width: min(560px, 94vw); }
 @media (max-width: 780px) { main { padding: 12px; } .work { grid-template-columns: 1fr; } .app-title { display: none; } .panel-title { align-items: flex-start; } }

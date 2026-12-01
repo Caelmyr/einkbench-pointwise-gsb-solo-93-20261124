@@ -123,3 +123,31 @@ class Library:
         if not path.is_file():
             raise Invalid("That report does not exist.")
         return self.read(path)
+
+    def card_path(self, key, card_id):
+        return self.directory(key) / f"card-{self.key(card_id)}.json"
+
+    def issue_card(self, key, report_id, card):
+        with self.lock:
+            record = self.batch(key)
+            self.report(key, report_id)
+            if not any(entry["id"] == report_id for entry in record["reports"]):
+                raise Invalid("That report does not belong to this batch.")
+            card = deepcopy(card)
+            self.write(self.card_path(key, card["id"]), card)
+            record.setdefault("cards", []).append({
+                "id": card["id"], "report_id": report_id,
+                "sample": card["sample"], "zone": card["zone"]["name"],
+            })
+            self.commit(record)
+            return record, card
+
+    def card(self, key, card_id):
+        path = self.card_path(key, card_id)
+        if not path.is_file():
+            raise Invalid("That warranty card does not exist.")
+        return self.read(path)
+
+    def cards(self, key):
+        return [self.read(path) for path in sorted(self.directory(key).glob("card-*.json"),
+                                                   key=lambda entry: entry.stat().st_mtime, reverse=True)]
