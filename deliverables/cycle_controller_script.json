@@ -1,0 +1,109 @@
+{
+  "script_id": "eink-call-screen-cycle-gsb93",
+  "resident_scripts": 1,
+  "repeat": "Identical schedule every cycle; no per-round adaptation.",
+  "threshold_dn": 3.0,
+  "clear_gap_table": [
+    {
+      "gap": 3,
+      "after_frame": 3,
+      "clear_zone_id": "title",
+      "clear_zone_name": "标题白样区"
+    },
+    {
+      "gap": 5,
+      "after_frame": 5,
+      "clear_zone_id": "number",
+      "clear_zone_name": "号码白样区"
+    }
+  ],
+  "steps": [
+    {
+      "op": "WRITE_PAGE",
+      "frame": 1,
+      "page_order": 1,
+      "note": "Write fixed carousel page 1/6 in the fixed order"
+    },
+    {
+      "op": "WRITE_PAGE",
+      "frame": 2,
+      "page_order": 2,
+      "note": "Write fixed carousel page 2/6 in the fixed order"
+    },
+    {
+      "op": "WRITE_PAGE",
+      "frame": 3,
+      "page_order": 3,
+      "note": "Write fixed carousel page 3/6 in the fixed order"
+    },
+    {
+      "op": "LOCAL_CLEAR",
+      "gap_label": 3,
+      "after_frame": 3,
+      "before_frame": 4,
+      "zone_id": "title",
+      "zone_name": "标题白样区",
+      "command": "LOCAL_CLEAR zone=title",
+      "guard": "One gap, one clear, one zone; neighbouring clear gaps are never adjacent; at most two clears per cycle."
+    },
+    {
+      "op": "WRITE_PAGE",
+      "frame": 4,
+      "page_order": 4,
+      "note": "Write fixed carousel page 4/6 in the fixed order"
+    },
+    {
+      "op": "WRITE_PAGE",
+      "frame": 5,
+      "page_order": 5,
+      "note": "Write fixed carousel page 5/6 in the fixed order"
+    },
+    {
+      "op": "LOCAL_CLEAR",
+      "gap_label": 5,
+      "after_frame": 5,
+      "before_frame": 6,
+      "zone_id": "number",
+      "zone_name": "号码白样区",
+      "command": "LOCAL_CLEAR zone=number",
+      "guard": "One gap, one clear, one zone; neighbouring clear gaps are never adjacent; at most two clears per cycle."
+    },
+    {
+      "op": "WRITE_PAGE",
+      "frame": 6,
+      "page_order": 6,
+      "note": "Write fixed carousel page 6/6 in the fixed order"
+    },
+    {
+      "op": "END_OF_CYCLE_FULL_WHITE_RESET",
+      "after_frame": 6,
+      "wait_ms": null,
+      "command": "WAIT_FIXED_THEN_FULL_SCREEN_WHITE",
+      "requirement": "Fixed local wait then one full-screen white reset; both sample zones return to 0 DN before the next cycle. This reset is fixed and must not be relocated into a middle gap.",
+      "verify": "Both white sample zones read ~0 DN (within camera/DN noise)."
+    }
+  ],
+  "predicted_post_frame_residual_dn": {
+    "title": [
+      -1.0,
+      -2.0,
+      2.0,
+      3.0,
+      3.0,
+      3.0
+    ],
+    "number": [
+      -1.0,
+      -2.0,
+      1.0,
+      2.0,
+      -2.0,
+      -3.0
+    ]
+  },
+  "guaranteed_zone_ids": [
+    "title",
+    "number"
+  ],
+  "all_zones_guaranteed": true
+}

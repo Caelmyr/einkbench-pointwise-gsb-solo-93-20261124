@@ -1,12 +1,13 @@
 """Serve the inspection desk and its camera-space download endpoints."""
 
+from io import BytesIO
 from pathlib import Path
 
 from flask import Blueprint, jsonify, render_template, request, send_file
 
 from image_lab.validation import Invalid
 
-from . import demo, frame, model, output, residual
+from . import demo, frame, model, output, refresh_plan, residual
 from .store import Library
 
 
@@ -102,6 +103,21 @@ def install(app, root):
         settings = model.settings(record, body().get("settings", {}))
         return jsonify(residual.measure(record, settings, library, all_frames=True))
 
+    @desk.post("/batches/<batch_id>/refresh-plan")
+    def refresh_plan_endpoint(batch_id):
+        """Measure the work-step frames and solve the legal clear schedule."""
+        record = picture_data(batch_id)
+        settings = model.settings(record, body().get("settings", {}))
+        zones = refresh_plan.resolve_zones(settings["zones"])
+        increments, readings = refresh_plan.increments_from_library_record(
+            record, library, zones)
+        plan = refresh_plan.solve(increments, zones=zones,
+                                   limit_dn=settings["limit"])
+        plan["calibration_readings"] = readings
+        plan["gap_table"] = refresh_plan.gap_table_rows(plan["adopted"], zones)
+        plan["controller_script"] = refresh_plan.controller_script(plan)
+        return jsonify(plan)
+
     @desk.post("/batches/<batch_id>/map")
     def map_image(batch_id):
         record = picture_data(batch_id)
@@ -124,8 +140,12 @@ def install(app, root):
     @desk.post("/batches/<batch_id>/reports")
     def retain(batch_id):
         data = body()
+        plan = data.get("plan")
+        if plan is not None and not isinstance(plan, dict):
+            raise Invalid("The archived refresh plan must be an object.")
         return jsonify(library.retain(batch_id, data.get("revision"), data.get("settings", {}),
-                                      model.text(data.get("name"), "Refresh inspection"))), 201
+                                      model.text(data.get("name"), "Refresh inspection"),
+                                      plan=plan)), 201
 
     @desk.get("/batches/<batch_id>/reports/<report_id>")
     def report(batch_id, report_id):
@@ -136,6 +156,28 @@ def install(app, root):
         record = library.report(batch_id, report_id)["batch"]
         return send_file(output.table(record, library), mimetype="text/csv", as_attachment=True,
                          download_name="residual-measurements.csv")
+
+    @desk.get("/batches/<batch_id>/reports/<report_id>/gap-table.csv")
+    def gap_table(batch_id, report_id):
+        report = library.report(batch_id, report_id)
+        plan = report.get("refresh_plan")
+        if not isinstance(plan, dict):
+            raise Invalid("This report has no archived cyclic-refresh gap table.")
+        rows = plan.get("gap_table")
+        if not rows:
+            zones = plan.get("zones") or refresh_plan.DEFAULT_ZONES
+            rows = refresh_plan.gap_table_rows(plan["adopted"], zones)
+        return send_file(BytesIO(refresh_plan.gap_table_csv_bytes(rows)),
+                         mimetype="text/csv", as_attachment=True,
+                         download_name="controller-gap-table.csv", max_age=0)
+
+    @desk.get("/batches/<batch_id>/reports/<report_id>/refresh-plan.json")
+    def refresh_plan_json(batch_id, report_id):
+        report = library.report(batch_id, report_id)
+        plan = report.get("refresh_plan")
+        if not isinstance(plan, dict):
+            raise Invalid("This report has no archived cyclic-refresh plan.")
+        return jsonify(plan)
 
     @desk.get("/batches/<batch_id>/reports/<report_id>/map.png")
     def archived_map(batch_id, report_id):

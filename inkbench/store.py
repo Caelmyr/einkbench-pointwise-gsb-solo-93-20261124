@@ -100,7 +100,7 @@ class Library:
         shot = model.find_frame(record, capture)
         return reference, folder / f"{shot['id']}.png"
 
-    def retain(self, key, revision, value, name):
+    def retain(self, key, revision, value, name, plan=None):
         with self.lock:
             record = self.batch(key)
             self.check_revision(record, revision)
@@ -112,7 +112,12 @@ class Library:
             snapshot.pop("reports")
             snapshot["settings"] = settings
             report = {"id": report_id, "name": name}
-            self.write(self.directory(key) / f"report-{report_id}.json", {**report, "batch": snapshot})
+            payload = {**report, "batch": snapshot}
+            if isinstance(plan, dict):
+                # Archived cyclic-refresh adoption: clear gaps, zones,
+                # predicted per-frame residuals and calibration table.
+                payload["refresh_plan"] = deepcopy(plan)
+            self.write(self.directory(key) / f"report-{report_id}.json", payload)
             record["reports"].append(report)
             record["settings"] = settings
             self.commit(record)

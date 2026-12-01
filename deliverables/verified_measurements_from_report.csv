@@ -1,0 +1,13 @@
+capture_id,original_file,wait_ms,trial,previous_pattern,inspection_zone,signed_mean_dn,absolute_p95_dn,dark_area_percent,bright_area_percent
+e3a150430b674f8187222082b99d2465,gsb93-step-1.png,100,1,Full white,标题白样区,-1.0,1.0,0.0,0.0
+e3a150430b674f8187222082b99d2465,gsb93-step-1.png,100,1,Full white,号码白样区,-1.0,1.0,0.0,0.0
+b40cd29893b24d4fa6383778d6799686,gsb93-step-2.png,200,1,Full white,标题白样区,-1.0,1.0,0.0,0.0
+b40cd29893b24d4fa6383778d6799686,gsb93-step-2.png,200,1,Full white,号码白样区,-1.0,1.0,0.0,0.0
+01c98b9579c64c7f8ab2f82799ccf019,gsb93-step-3.png,300,1,Full white,标题白样区,4.0,4.0,100.0,0.0
+01c98b9579c64c7f8ab2f82799ccf019,gsb93-step-3.png,300,1,Full white,号码白样区,3.0,3.0,100.0,0.0
+7eb73fd0a97d49bdaa6af9266bda5e50,gsb93-step-4.png,400,1,Full white,标题白样区,3.0,3.0,100.0,0.0
+7eb73fd0a97d49bdaa6af9266bda5e50,gsb93-step-4.png,400,1,Full white,号码白样区,1.0,1.0,0.0,0.0
+939c89cac1bc48d28a5d26c782108d7e,gsb93-step-5.png,500,1,Full white,标题白样区,0.0,0.0,0.0,0.0
+939c89cac1bc48d28a5d26c782108d7e,gsb93-step-5.png,500,1,Full white,号码白样区,-4.0,4.0,0.0,100.0
+a23ea62a90ca4d74991adb11db1fcc77,gsb93-step-6.png,600,1,Full white,标题白样区,0.0,0.0,0.0,0.0
+a23ea62a90ca4d74991adb11db1fcc77,gsb93-step-6.png,600,1,Full white,号码白样区,-3.0,3.0,0.0,100.0

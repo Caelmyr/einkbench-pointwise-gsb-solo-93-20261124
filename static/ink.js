@@ -87,6 +87,13 @@ function displayControls() {
     const path = "/ink" + base() + "/reports/" + state.report.id;
     el("csv").href = path + "/measurements.csv";
     el("map").href = path + "/map.png";
+    const plan = state.report.refresh_plan;
+    el("gapCsv").hidden = !plan;
+    el("planJson").hidden = !plan;
+    if (plan) {
+      el("gapCsv").href = path + "/gap-table.csv";
+      el("planJson").href = path + "/refresh-plan.json";
+    }
   }
   renderZones();
   renderMode();
@@ -388,7 +395,17 @@ el("captureForm").onsubmit = handle(async event => {
 el("reportForm").onsubmit = handle(async event => {
   event.preventDefault();
   const form = event.currentTarget;
-  state.batch = await request(base() + "/reports", "POST", {revision: state.batch.revision, settings: state.settings, name: form.elements.name.value});
+  const name = form.elements.name.value;
+  // Compute the cyclic clear plan from the current zones/threshold so the
+  // saved report archives the adopted gap table and predicted residuals.
+  let plan = null;
+  try {
+    plan = await request(base() + "/refresh-plan", "POST", {settings: state.settings});
+  } catch (error) {
+    plan = null;
+  }
+  state.batch = await request(base() + "/reports", "POST",
+    {revision: state.batch.revision, settings: state.settings, name, plan});
   const report = state.batch.reports.at(-1);
   state.report = await request(base() + "/reports/" + report.id);
   state.settings = structuredClone(state.report.batch.settings);
@@ -397,7 +414,9 @@ el("reportForm").onsubmit = handle(async event => {
   el("probeRead").textContent = "";
   el("reportDialog").close();
   await render();
-  notice("Saved " + report.name + ".");
+  notice(plan
+    ? "Saved " + report.name + " with the cyclic clear-gap plan and downloadable gap table."
+    : "Saved " + report.name + ".");
 });
 
 handle(async () => {

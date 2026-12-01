@@ -1,0 +1,4687 @@
+{
+  "schema": "einkbench.refresh_plan/v1",
+  "frames_per_cycle": 6,
+  "limit_dn": 3.0,
+  "max_local_clears_per_cycle": 2,
+  "zones": [
+    {
+      "id": "title",
+      "name": "标题白样区",
+      "origin": [
+        12,
+        15
+      ],
+      "width": 21,
+      "height": 15
+    },
+    {
+      "id": "number",
+      "name": "号码白样区",
+      "origin": [
+        58,
+        15
+      ],
+      "width": 21,
+      "height": 15
+    }
+  ],
+  "increments_dn": [
+    [
+      -1.0,
+      -1.0
+    ],
+    [
+      -1.0,
+      -1.0
+    ],
+    [
+      4.0,
+      3.0
+    ],
+    [
+      3.0,
+      1.0
+    ],
+    [
+      0.0,
+      -4.0
+    ],
+    [
+      0.0,
+      -3.0
+    ]
+  ],
+  "baseline_no_clear": {
+    "clears": 0,
+    "schedule": [],
+    "gap_zone_map": {},
+    "per_frame_residual_dn": [
+      [
+        -1.0,
+        -1.0
+      ],
+      [
+        -2.0,
+        -2.0
+      ],
+      [
+        2.0,
+        1.0
+      ],
+      [
+        5.0,
+        2.0
+      ],
+      [
+        5.0,
+        -2.0
+      ],
+      [
+        5.0,
+        -5.0
+      ]
+    ],
+    "zone_verdicts": [
+      {
+        "zone_index": 0,
+        "values_dn": [
+          -1.0,
+          -2.0,
+          2.0,
+          5.0,
+          5.0,
+          5.0
+        ],
+        "max_abs_dn": 5.0,
+        "guaranteed": false,
+        "violations": [
+          {
+            "frame": 4,
+            "residual_dn": 5.0,
+            "over_dn": 2.0
+          },
+          {
+            "frame": 5,
+            "residual_dn": 5.0,
+            "over_dn": 2.0
+          },
+          {
+            "frame": 6,
+            "residual_dn": 5.0,
+            "over_dn": 2.0
+          }
+        ]
+      },
+      {
+        "zone_index": 1,
+        "values_dn": [
+          -1.0,
+          -2.0,
+          1.0,
+          2.0,
+          -2.0,
+          -5.0
+        ],
+        "max_abs_dn": 5.0,
+        "guaranteed": false,
+        "violations": [
+          {
+            "frame": 6,
+            "residual_dn": -5.0,
+            "over_dn": 2.0
+          }
+        ]
+      }
+    ],
+    "guaranteed_zone_ids": [],
+    "violations": [
+      {
+        "zone_index": 0,
+        "frame": 4,
+        "residual_dn": 5.0,
+        "over_dn": 2.0
+      },
+      {
+        "zone_index": 0,
+        "frame": 5,
+        "residual_dn": 5.0,
+        "over_dn": 2.0
+      },
+      {
+        "zone_index": 0,
+        "frame": 6,
+        "residual_dn": 5.0,
+        "over_dn": 2.0
+      },
+      {
+        "zone_index": 1,
+        "frame": 6,
+        "residual_dn": -5.0,
+        "over_dn": 2.0
+      }
+    ],
+    "violation_checkpoints": 4,
+    "worst_over_dn": 2.0
+  },
+  "candidate_count": 35,
+  "candidates_ranked": [
+    {
+      "clears": 2,
+      "schedule": [
+        {
+          "gap": 3,
+          "after_frame": 3,
+          "clear_zone_id": "title",
+          "clear_zone_name": "标题白样区"
+        },
+        {
+          "gap": 5,
+          "after_frame": 5,
+          "clear_zone_id": "number",
+          "clear_zone_name": "号码白样区"
+        }
+      ],
+      "gap_zone_map": {
+        "3": "title",
+        "5": "number"
+      },
+      "per_frame_residual_dn": [
+        [
+          -1.0,
+          -1.0
+        ],
+        [
+          -2.0,
+          -2.0
+        ],
+        [
+          2.0,
+          1.0
+        ],
+        [
+          3.0,
+          2.0
+        ],
+        [
+          3.0,
+          -2.0
+        ],
+        [
+          3.0,
+          -3.0
+        ]
+      ],
+      "zone_verdicts": [
+        {
+          "zone_index": 0,
+          "values_dn": [
+            -1.0,
+            -2.0,
+            2.0,
+            3.0,
+            3.0,
+            3.0
+          ],
+          "max_abs_dn": 3.0,
+          "guaranteed": true,
+          "violations": []
+        },
+        {
+          "zone_index": 1,
+          "values_dn": [
+            -1.0,
+            -2.0,
+            1.0,
+            2.0,
+            -2.0,
+            -3.0
+          ],
+          "max_abs_dn": 3.0,
+          "guaranteed": true,
+          "violations": []
+        }
+      ],
+      "guaranteed_zone_ids": [
+        "title",
+        "number"
+      ],
+      "violations": [],
+      "violation_checkpoints": 0,
+      "worst_over_dn": 0.0
+    },
+    {
+      "clears": 1,
+      "schedule": [
+        {
+          "gap": 3,
+          "after_frame": 3,
+          "clear_zone_id": "title",
+          "clear_zone_name": "标题白样区"
+        }
+      ],
+      "gap_zone_map": {
+        "3": "title"
+      },
+      "per_frame_residual_dn": [
+        [
+          -1.0,
+          -1.0
+        ],
+        [
+          -2.0,
+          -2.0
+        ],
+        [
+          2.0,
+          1.0
+        ],
+        [
+          3.0,
+          2.0
+        ],
+        [
+          3.0,
+          -2.0
+        ],
+        [
+          3.0,
+          -5.0
+        ]
+      ],
+      "zone_verdicts": [
+        {
+          "zone_index": 0,
+          "values_dn": [
+            -1.0,
+            -2.0,
+            2.0,
+            3.0,
+            3.0,
+            3.0
+          ],
+          "max_abs_dn": 3.0,
+          "guaranteed": true,
+          "violations": []
+        },
+        {
+          "zone_index": 1,
+          "values_dn": [
+            -1.0,
+            -2.0,
+            1.0,
+            2.0,
+            -2.0,
+            -5.0
+          ],
+          "max_abs_dn": 5.0,
+          "guaranteed": false,
+          "violations": [
+            {
+              "frame": 6,
+              "residual_dn": -5.0,
+              "over_dn": 2.0
+            }
+          ]
+        }
+      ],
+      "guaranteed_zone_ids": [
+        "title"
+      ],
+      "violations": [
+        {
+          "zone_index": 1,
+          "frame": 6,
+          "residual_dn": -5.0,
+          "over_dn": 2.0
+        }
+      ],
+      "violation_checkpoints": 1,
+      "worst_over_dn": 2.0
+    },
+    {
+      "clears": 1,
+      "schedule": [
+        {
+          "gap": 5,
+          "after_frame": 5,
+          "clear_zone_id": "number",
+          "clear_zone_name": "号码白样区"
+        }
+      ],
+      "gap_zone_map": {
+        "5": "number"
+      },
+      "per_frame_residual_dn": [
+        [
+          -1.0,
+          -1.0
+        ],
+        [
+          -2.0,
+          -2.0
+        ],
+        [
+          2.0,
+          1.0
+        ],
+        [
+          5.0,
+          2.0
+        ],
+        [
+          5.0,
+          -2.0
+        ],
+        [
+          5.0,
+          -3.0
+        ]
+      ],
+      "zone_verdicts": [
+        {
+          "zone_index": 0,
+          "values_dn": [
+            -1.0,
+            -2.0,
+            2.0,
+            5.0,
+            5.0,
+            5.0
+          ],
+          "max_abs_dn": 5.0,
+          "guaranteed": false,
+          "violations": [
+            {
+              "frame": 4,
+              "residual_dn": 5.0,
+              "over_dn": 2.0
+            },
+            {
+              "frame": 5,
+              "residual_dn": 5.0,
+              "over_dn": 2.0
+            },
+            {
+              "frame": 6,
+              "residual_dn": 5.0,
+              "over_dn": 2.0
+            }
+          ]
+        },
+        {
+          "zone_index": 1,
+          "values_dn": [
+            -1.0,
+            -2.0,
+            1.0,
+            2.0,
+            -2.0,
+            -3.0
+          ],
+          "max_abs_dn": 3.0,
+          "guaranteed": true,
+          "violations": []
+        }
+      ],
+      "guaranteed_zone_ids": [
+        "number"
+      ],
+      "violations": [
+        {
+          "zone_index": 0,
+          "frame": 4,
+          "residual_dn": 5.0,
+          "over_dn": 2.0
+        },
+        {
+          "zone_index": 0,
+          "frame": 5,
+          "residual_dn": 5.0,
+          "over_dn": 2.0
+        },
+        {
+          "zone_index": 0,
+          "frame": 6,
+          "residual_dn": 5.0,
+          "over_dn": 2.0
+        }
+      ],
+      "violation_checkpoints": 3,
+      "worst_over_dn": 2.0
+    },
+    {
+      "clears": 2,
+      "schedule": [
+        {
+          "gap": 1,
+          "after_frame": 1,
+          "clear_zone_id": "title",
+          "clear_zone_name": "标题白样区"
+        },
+        {
+          "gap": 3,
+          "after_frame": 3,
+          "clear_zone_id": "title",
+          "clear_zone_name": "标题白样区"
+        }
+      ],
+      "gap_zone_map": {
+        "1": "title",
+        "3": "title"
+      },
+      "per_frame_residual_dn": [
+        [
+          -1.0,
+          -1.0
+        ],
+        [
+          -1.0,
+          -2.0
+        ],
+        [
+          3.0,
+          1.0
+        ],
+        [
+          3.0,
+          2.0
+        ],
+        [
+          3.0,
+          -2.0
+        ],
+        [
+          3.0,
+          -5.0
+        ]
+      ],
+      "zone_verdicts": [
+        {
+          "zone_index": 0,
+          "values_dn": [
+            -1.0,
+            -1.0,
+            3.0,
+            3.0,
+            3.0,
+            3.0
+          ],
+          "max_abs_dn": 3.0,
+          "guaranteed": true,
+          "violations": []
+        },
+        {
+          "zone_index": 1,
+          "values_dn": [
+            -1.0,
+            -2.0,
+            1.0,
+            2.0,
+            -2.0,
+            -5.0
+          ],
+          "max_abs_dn": 5.0,
+          "guaranteed": false,
+          "violations": [
+            {
+              "frame": 6,
+              "residual_dn": -5.0,
+              "over_dn": 2.0
+            }
+          ]
+        }
+      ],
+      "guaranteed_zone_ids": [
+        "title"
+      ],
+      "violations": [
+        {
+          "zone_index": 1,
+          "frame": 6,
+          "residual_dn": -5.0,
+          "over_dn": 2.0
+        }
+      ],
+      "violation_checkpoints": 1,
+      "worst_over_dn": 2.0
+    },
+    {
+      "clears": 2,
+      "schedule": [
+        {
+          "gap": 3,
+          "after_frame": 3,
+          "clear_zone_id": "title",
+          "clear_zone_name": "标题白样区"
+        },
+        {
+          "gap": 5,
+          "after_frame": 5,
+          "clear_zone_id": "title",
+          "clear_zone_name": "标题白样区"
+        }
+      ],
+      "gap_zone_map": {
+        "3": "title",
+        "5": "title"
+      },
+      "per_frame_residual_dn": [
+        [
+          -1.0,
+          -1.0
+        ],
+        [
+          -2.0,
+          -2.0
+        ],
+        [
+          2.0,
+          1.0
+        ],
+        [
+          3.0,
+          2.0
+        ],
+        [
+          3.0,
+          -2.0
+        ],
+        [
+          0.0,
+          -5.0
+        ]
+      ],
+      "zone_verdicts": [
+        {
+          "zone_index": 0,
+          "values_dn": [
+            -1.0,
+            -2.0,
+            2.0,
+            3.0,
+            3.0,
+            0.0
+          ],
+          "max_abs_dn": 3.0,
+          "guaranteed": true,
+          "violations": []
+        },
+        {
+          "zone_index": 1,
+          "values_dn": [
+            -1.0,
+            -2.0,
+            1.0,
+            2.0,
+            -2.0,
+            -5.0
+          ],
+          "max_abs_dn": 5.0,
+          "guaranteed": false,
+          "violations": [
+            {
+              "frame": 6,
+              "residual_dn": -5.0,
+              "over_dn": 2.0
+            }
+          ]
+        }
+      ],
+      "guaranteed_zone_ids": [
+        "title"
+      ],
+      "violations": [
+        {
+          "zone_index": 1,
+          "frame": 6,
+          "residual_dn": -5.0,
+          "over_dn": 2.0
+        }
+      ],
+      "violation_checkpoints": 1,
+      "worst_over_dn": 2.0
+    },
+    {
+      "clears": 2,
+      "schedule": [
+        {
+          "gap": 1,
+          "after_frame": 1,
+          "clear_zone_id": "number",
+          "clear_zone_name": "号码白样区"
+        },
+        {
+          "gap": 3,
+          "after_frame": 3,
+          "clear_zone_id": "title",
+          "clear_zone_name": "标题白样区"
+        }
+      ],
+      "gap_zone_map": {
+        "1": "number",
+        "3": "title"
+      },
+      "per_frame_residual_dn": [
+        [
+          -1.0,
+          -1.0
+        ],
+        [
+          -2.0,
+          -1.0
+        ],
+        [
+          2.0,
+          2.0
+        ],
+        [
+          3.0,
+          3.0
+        ],
+        [
+          3.0,
+          -1.0
+        ],
+        [
+          3.0,
+          -4.0
+        ]
+      ],
+      "zone_verdicts": [
+        {
+          "zone_index": 0,
+          "values_dn": [
+            -1.0,
+            -2.0,
+            2.0,
+            3.0,
+            3.0,
+            3.0
+          ],
+          "max_abs_dn": 3.0,
+          "guaranteed": true,
+          "violations": []
+        },
+        {
+          "zone_index": 1,
+          "values_dn": [
+            -1.0,
+            -1.0,
+            2.0,
+            3.0,
+            -1.0,
+            -4.0
+          ],
+          "max_abs_dn": 4.0,
+          "guaranteed": false,
+          "violations": [
+            {
+              "frame": 6,
+              "residual_dn": -4.0,
+              "over_dn": 1.0
+            }
+          ]
+        }
+      ],
+      "guaranteed_zone_ids": [
+        "title"
+      ],
+      "violations": [
+        {
+          "zone_index": 1,
+          "frame": 6,
+          "residual_dn": -4.0,
+          "over_dn": 1.0
+        }
+      ],
+      "violation_checkpoints": 1,
+      "worst_over_dn": 1.0
+    },
+    {
+      "clears": 2,
+      "schedule": [
+        {
+          "gap": 1,
+          "after_frame": 1,
+          "clear_zone_id": "title",
+          "clear_zone_name": "标题白样区"
+        },
+        {
+          "gap": 5,
+          "after_frame": 5,
+          "clear_zone_id": "number",
+          "clear_zone_name": "号码白样区"
+        }
+      ],
+      "gap_zone_map": {
+        "1": "title",
+        "5": "number"
+      },
+      "per_frame_residual_dn": [
+        [
+          -1.0,
+          -1.0
+        ],
+        [
+          -1.0,
+          -2.0
+        ],
+        [
+          3.0,
+          1.0
+        ],
+        [
+          6.0,
+          2.0
+        ],
+        [
+          6.0,
+          -2.0
+        ],
+        [
+          6.0,
+          -3.0
+        ]
+      ],
+      "zone_verdicts": [
+        {
+          "zone_index": 0,
+          "values_dn": [
+            -1.0,
+            -1.0,
+            3.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "max_abs_dn": 6.0,
+          "guaranteed": false,
+          "violations": [
+            {
+              "frame": 4,
+              "residual_dn": 6.0,
+              "over_dn": 3.0
+            },
+            {
+              "frame": 5,
+              "residual_dn": 6.0,
+              "over_dn": 3.0
+            },
+            {
+              "frame": 6,
+              "residual_dn": 6.0,
+              "over_dn": 3.0
+            }
+          ]
+        },
+        {
+          "zone_index": 1,
+          "values_dn": [
+            -1.0,
+            -2.0,
+            1.0,
+            2.0,
+            -2.0,
+            -3.0
+          ],
+          "max_abs_dn": 3.0,
+          "guaranteed": true,
+          "violations": []
+        }
+      ],
+      "guaranteed_zone_ids": [
+        "number"
+      ],
+      "violations": [
+        {
+          "zone_index": 0,
+          "frame": 4,
+          "residual_dn": 6.0,
+          "over_dn": 3.0
+        },
+        {
+          "zone_index": 0,
+          "frame": 5,
+          "residual_dn": 6.0,
+          "over_dn": 3.0
+        },
+        {
+          "zone_index": 0,
+          "frame": 6,
+          "residual_dn": 6.0,
+          "over_dn": 3.0
+        }
+      ],
+      "violation_checkpoints": 3,
+      "worst_over_dn": 3.0
+    },
+    {
+      "clears": 2,
+      "schedule": [
+        {
+          "gap": 1,
+          "after_frame": 1,
+          "clear_zone_id": "number",
+          "clear_zone_name": "号码白样区"
+        },
+        {
+          "gap": 5,
+          "after_frame": 5,
+          "clear_zone_id": "number",
+          "clear_zone_name": "号码白样区"
+        }
+      ],
+      "gap_zone_map": {
+        "1": "number",
+        "5": "number"
+      },
+      "per_frame_residual_dn": [
+        [
+          -1.0,
+          -1.0
+        ],
+        [
+          -2.0,
+          -1.0
+        ],
+        [
+          2.0,
+          2.0
+        ],
+        [
+          5.0,
+          3.0
+        ],
+        [
+          5.0,
+          -1.0
+        ],
+        [
+          5.0,
+          -3.0
+        ]
+      ],
+      "zone_verdicts": [
+        {
+          "zone_index": 0,
+          "values_dn": [
+            -1.0,
+            -2.0,
+            2.0,
+            5.0,
+            5.0,
+            5.0
+          ],
+          "max_abs_dn": 5.0,
+          "guaranteed": false,
+          "violations": [
+            {
+              "frame": 4,
+              "residual_dn": 5.0,
+              "over_dn": 2.0
+            },
+            {
+              "frame": 5,
+              "residual_dn": 5.0,
+              "over_dn": 2.0
+            },
+            {
+              "frame": 6,
+              "residual_dn": 5.0,
+              "over_dn": 2.0
+            }
+          ]
+        },
+        {
+          "zone_index": 1,
+          "values_dn": [
+            -1.0,
+            -1.0,
+            2.0,
+            3.0,
+            -1.0,
+            -3.0
+          ],
+          "max_abs_dn": 3.0,
+          "guaranteed": true,
+          "violations": []
+        }
+      ],
+      "guaranteed_zone_ids": [
+        "number"
+      ],
+      "violations": [
+        {
+          "zone_index": 0,
+          "frame": 4,
+          "residual_dn": 5.0,
+          "over_dn": 2.0
+        },
+        {
+          "zone_index": 0,
+          "frame": 5,
+          "residual_dn": 5.0,
+          "over_dn": 2.0
+        },
+        {
+          "zone_index": 0,
+          "frame": 6,
+          "residual_dn": 5.0,
+          "over_dn": 2.0
+        }
+      ],
+      "violation_checkpoints": 3,
+      "worst_over_dn": 2.0
+    },
+    {
+      "clears": 2,
+      "schedule": [
+        {
+          "gap": 3,
+          "after_frame": 3,
+          "clear_zone_id": "number",
+          "clear_zone_name": "号码白样区"
+        },
+        {
+          "gap": 5,
+          "after_frame": 5,
+          "clear_zone_id": "number",
+          "clear_zone_name": "号码白样区"
+        }
+      ],
+      "gap_zone_map": {
+        "3": "number",
+        "5": "number"
+      },
+      "per_frame_residual_dn": [
+        [
+          -1.0,
+          -1.0
+        ],
+        [
+          -2.0,
+          -2.0
+        ],
+        [
+          2.0,
+          1.0
+        ],
+        [
+          5.0,
+          1.0
+        ],
+        [
+          5.0,
+          -3.0
+        ],
+        [
+          5.0,
+          -3.0
+        ]
+      ],
+      "zone_verdicts": [
+        {
+          "zone_index": 0,
+          "values_dn": [
+            -1.0,
+            -2.0,
+            2.0,
+            5.0,
+            5.0,
+            5.0
+          ],
+          "max_abs_dn": 5.0,
+          "guaranteed": false,
+          "violations": [
+            {
+              "frame": 4,
+              "residual_dn": 5.0,
+              "over_dn": 2.0
+            },
+            {
+              "frame": 5,
+              "residual_dn": 5.0,
+              "over_dn": 2.0
+            },
+            {
+              "frame": 6,
+              "residual_dn": 5.0,
+              "over_dn": 2.0
+            }
+          ]
+        },
+        {
+          "zone_index": 1,
+          "values_dn": [
+            -1.0,
+            -2.0,
+            1.0,
+            1.0,
+            -3.0,
+            -3.0
+          ],
+          "max_abs_dn": 3.0,
+          "guaranteed": true,
+          "violations": []
+        }
+      ],
+      "guaranteed_zone_ids": [
+        "number"
+      ],
+      "violations": [
+        {
+          "zone_index": 0,
+          "frame": 4,
+          "residual_dn": 5.0,
+          "over_dn": 2.0
+        },
+        {
+          "zone_index": 0,
+          "frame": 5,
+          "residual_dn": 5.0,
+          "over_dn": 2.0
+        },
+        {
+          "zone_index": 0,
+          "frame": 6,
+          "residual_dn": 5.0,
+          "over_dn": 2.0
+        }
+      ],
+      "violation_checkpoints": 3,
+      "worst_over_dn": 2.0
+    },
+    {
+      "clears": 2,
+      "schedule": [
+        {
+          "gap": 2,
+          "after_frame": 2,
+          "clear_zone_id": "title",
+          "clear_zone_name": "标题白样区"
+        },
+        {
+          "gap": 5,
+          "after_frame": 5,
+          "clear_zone_id": "number",
+          "clear_zone_name": "号码白样区"
+        }
+      ],
+      "gap_zone_map": {
+        "2": "title",
+        "5": "number"
+      },
+      "per_frame_residual_dn": [
+        [
+          -1.0,
+          -1.0
+        ],
+        [
+          -2.0,
+          -2.0
+        ],
+        [
+          4.0,
+          1.0
+        ],
+        [
+          7.0,
+          2.0
+        ],
+        [
+          7.0,
+          -2.0
+        ],
+        [
+          7.0,
+          -3.0
+        ]
+      ],
+      "zone_verdicts": [
+        {
+          "zone_index": 0,
+          "values_dn": [
+            -1.0,
+            -2.0,
+            4.0,
+            7.0,
+            7.0,
+            7.0
+          ],
+          "max_abs_dn": 7.0,
+          "guaranteed": false,
+          "violations": [
+            {
+              "frame": 3,
+              "residual_dn": 4.0,
+              "over_dn": 1.0
+            },
+            {
+              "frame": 4,
+              "residual_dn": 7.0,
+              "over_dn": 4.0
+            },
+            {
+              "frame": 5,
+              "residual_dn": 7.0,
+              "over_dn": 4.0
+            },
+            {
+              "frame": 6,
+              "residual_dn": 7.0,
+              "over_dn": 4.0
+            }
+          ]
+        },
+        {
+          "zone_index": 1,
+          "values_dn": [
+            -1.0,
+            -2.0,
+            1.0,
+            2.0,
+            -2.0,
+            -3.0
+          ],
+          "max_abs_dn": 3.0,
+          "guaranteed": true,
+          "violations": []
+        }
+      ],
+      "guaranteed_zone_ids": [
+        "number"
+      ],
+      "violations": [
+        {
+          "zone_index": 0,
+          "frame": 3,
+          "residual_dn": 4.0,
+          "over_dn": 1.0
+        },
+        {
+          "zone_index": 0,
+          "frame": 4,
+          "residual_dn": 7.0,
+          "over_dn": 4.0
+        },
+        {
+          "zone_index": 0,
+          "frame": 5,
+          "residual_dn": 7.0,
+          "over_dn": 4.0
+        },
+        {
+          "zone_index": 0,
+          "frame": 6,
+          "residual_dn": 7.0,
+          "over_dn": 4.0
+        }
+      ],
+      "violation_checkpoints": 4,
+      "worst_over_dn": 4.0
+    },
+    {
+      "clears": 0,
+      "schedule": [],
+      "gap_zone_map": {},
+      "per_frame_residual_dn": [
+        [
+          -1.0,
+          -1.0
+        ],
+        [
+          -2.0,
+          -2.0
+        ],
+        [
+          2.0,
+          1.0
+        ],
+        [
+          5.0,
+          2.0
+        ],
+        [
+          5.0,
+          -2.0
+        ],
+        [
+          5.0,
+          -5.0
+        ]
+      ],
+      "zone_verdicts": [
+        {
+          "zone_index": 0,
+          "values_dn": [
+            -1.0,
+            -2.0,
+            2.0,
+            5.0,
+            5.0,
+            5.0
+          ],
+          "max_abs_dn": 5.0,
+          "guaranteed": false,
+          "violations": [
+            {
+              "frame": 4,
+              "residual_dn": 5.0,
+              "over_dn": 2.0
+            },
+            {
+              "frame": 5,
+              "residual_dn": 5.0,
+              "over_dn": 2.0
+            },
+            {
+              "frame": 6,
+              "residual_dn": 5.0,
+              "over_dn": 2.0
+            }
+          ]
+        },
+        {
+          "zone_index": 1,
+          "values_dn": [
+            -1.0,
+            -2.0,
+            1.0,
+            2.0,
+            -2.0,
+            -5.0
+          ],
+          "max_abs_dn": 5.0,
+          "guaranteed": false,
+          "violations": [
+            {
+              "frame": 6,
+              "residual_dn": -5.0,
+              "over_dn": 2.0
+            }
+          ]
+        }
+      ],
+      "guaranteed_zone_ids": [],
+      "violations": [
+        {
+          "zone_index": 0,
+          "frame": 4,
+          "residual_dn": 5.0,
+          "over_dn": 2.0
+        },
+        {
+          "zone_index": 0,
+          "frame": 5,
+          "residual_dn": 5.0,
+          "over_dn": 2.0
+        },
+        {
+          "zone_index": 0,
+          "frame": 6,
+          "residual_dn": 5.0,
+          "over_dn": 2.0
+        },
+        {
+          "zone_index": 1,
+          "frame": 6,
+          "residual_dn": -5.0,
+          "over_dn": 2.0
+        }
+      ],
+      "violation_checkpoints": 4,
+      "worst_over_dn": 2.0
+    },
+    {
+      "clears": 1,
+      "schedule": [
+        {
+          "gap": 4,
+          "after_frame": 4,
+          "clear_zone_id": "title",
+          "clear_zone_name": "标题白样区"
+        }
+      ],
+      "gap_zone_map": {
+        "4": "title"
+      },
+      "per_frame_residual_dn": [
+        [
+          -1.0,
+          -1.0
+        ],
+        [
+          -2.0,
+          -2.0
+        ],
+        [
+          2.0,
+          1.0
+        ],
+        [
+          5.0,
+          2.0
+        ],
+        [
+          0.0,
+          -2.0
+        ],
+        [
+          0.0,
+          -5.0
+        ]
+      ],
+      "zone_verdicts": [
+        {
+          "zone_index": 0,
+          "values_dn": [
+            -1.0,
+            -2.0,
+            2.0,
+            5.0,
+            0.0,
+            0.0
+          ],
+          "max_abs_dn": 5.0,
+          "guaranteed": false,
+          "violations": [
+            {
+              "frame": 4,
+              "residual_dn": 5.0,
+              "over_dn": 2.0
+            }
+          ]
+        },
+        {
+          "zone_index": 1,
+          "values_dn": [
+            -1.0,
+            -2.0,
+            1.0,
+            2.0,
+            -2.0,
+            -5.0
+          ],
+          "max_abs_dn": 5.0,
+          "guaranteed": false,
+          "violations": [
+            {
+              "frame": 6,
+              "residual_dn": -5.0,
+              "over_dn": 2.0
+            }
+          ]
+        }
+      ],
+      "guaranteed_zone_ids": [],
+      "violations": [
+        {
+          "zone_index": 0,
+          "frame": 4,
+          "residual_dn": 5.0,
+          "over_dn": 2.0
+        },
+        {
+          "zone_index": 1,
+          "frame": 6,
+          "residual_dn": -5.0,
+          "over_dn": 2.0
+        }
+      ],
+      "violation_checkpoints": 2,
+      "worst_over_dn": 2.0
+    },
+    {
+      "clears": 1,
+      "schedule": [
+        {
+          "gap": 5,
+          "after_frame": 5,
+          "clear_zone_id": "title",
+          "clear_zone_name": "标题白样区"
+        }
+      ],
+      "gap_zone_map": {
+        "5": "title"
+      },
+      "per_frame_residual_dn": [
+        [
+          -1.0,
+          -1.0
+        ],
+        [
+          -2.0,
+          -2.0
+        ],
+        [
+          2.0,
+          1.0
+        ],
+        [
+          5.0,
+          2.0
+        ],
+        [
+          5.0,
+          -2.0
+        ],
+        [
+          0.0,
+          -5.0
+        ]
+      ],
+      "zone_verdicts": [
+        {
+          "zone_index": 0,
+          "values_dn": [
+            -1.0,
+            -2.0,
+            2.0,
+            5.0,
+            5.0,
+            0.0
+          ],
+          "max_abs_dn": 5.0,
+          "guaranteed": false,
+          "violations": [
+            {
+              "frame": 4,
+              "residual_dn": 5.0,
+              "over_dn": 2.0
+            },
+            {
+              "frame": 5,
+              "residual_dn": 5.0,
+              "over_dn": 2.0
+            }
+          ]
+        },
+        {
+          "zone_index": 1,
+          "values_dn": [
+            -1.0,
+            -2.0,
+            1.0,
+            2.0,
+            -2.0,
+            -5.0
+          ],
+          "max_abs_dn": 5.0,
+          "guaranteed": false,
+          "violations": [
+            {
+              "frame": 6,
+              "residual_dn": -5.0,
+              "over_dn": 2.0
+            }
+          ]
+        }
+      ],
+      "guaranteed_zone_ids": [],
+      "violations": [
+        {
+          "zone_index": 0,
+          "frame": 4,
+          "residual_dn": 5.0,
+          "over_dn": 2.0
+        },
+        {
+          "zone_index": 0,
+          "frame": 5,
+          "residual_dn": 5.0,
+          "over_dn": 2.0
+        },
+        {
+          "zone_index": 1,
+          "frame": 6,
+          "residual_dn": -5.0,
+          "over_dn": 2.0
+        }
+      ],
+      "violation_checkpoints": 3,
+      "worst_over_dn": 2.0
+    },
+    {
+      "clears": 1,
+      "schedule": [
+        {
+          "gap": 1,
+          "after_frame": 1,
+          "clear_zone_id": "title",
+          "clear_zone_name": "标题白样区"
+        }
+      ],
+      "gap_zone_map": {
+        "1": "title"
+      },
+      "per_frame_residual_dn": [
+        [
+          -1.0,
+          -1.0
+        ],
+        [
+          -1.0,
+          -2.0
+        ],
+        [
+          3.0,
+          1.0
+        ],
+        [
+          6.0,
+          2.0
+        ],
+        [
+          6.0,
+          -2.0
+        ],
+        [
+          6.0,
+          -5.0
+        ]
+      ],
+      "zone_verdicts": [
+        {
+          "zone_index": 0,
+          "values_dn": [
+            -1.0,
+            -1.0,
+            3.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "max_abs_dn": 6.0,
+          "guaranteed": false,
+          "violations": [
+            {
+              "frame": 4,
+              "residual_dn": 6.0,
+              "over_dn": 3.0
+            },
+            {
+              "frame": 5,
+              "residual_dn": 6.0,
+              "over_dn": 3.0
+            },
+            {
+              "frame": 6,
+              "residual_dn": 6.0,
+              "over_dn": 3.0
+            }
+          ]
+        },
+        {
+          "zone_index": 1,
+          "values_dn": [
+            -1.0,
+            -2.0,
+            1.0,
+            2.0,
+            -2.0,
+            -5.0
+          ],
+          "max_abs_dn": 5.0,
+          "guaranteed": false,
+          "violations": [
+            {
+              "frame": 6,
+              "residual_dn": -5.0,
+              "over_dn": 2.0
+            }
+          ]
+        }
+      ],
+      "guaranteed_zone_ids": [],
+      "violations": [
+        {
+          "zone_index": 0,
+          "frame": 4,
+          "residual_dn": 6.0,
+          "over_dn": 3.0
+        },
+        {
+          "zone_index": 0,
+          "frame": 5,
+          "residual_dn": 6.0,
+          "over_dn": 3.0
+        },
+        {
+          "zone_index": 0,
+          "frame": 6,
+          "residual_dn": 6.0,
+          "over_dn": 3.0
+        },
+        {
+          "zone_index": 1,
+          "frame": 6,
+          "residual_dn": -5.0,
+          "over_dn": 2.0
+        }
+      ],
+      "violation_checkpoints": 4,
+      "worst_over_dn": 3.0
+    },
+    {
+      "clears": 1,
+      "schedule": [
+        {
+          "gap": 3,
+          "after_frame": 3,
+          "clear_zone_id": "number",
+          "clear_zone_name": "号码白样区"
+        }
+      ],
+      "gap_zone_map": {
+        "3": "number"
+      },
+      "per_frame_residual_dn": [
+        [
+          -1.0,
+          -1.0
+        ],
+        [
+          -2.0,
+          -2.0
+        ],
+        [
+          2.0,
+          1.0
+        ],
+        [
+          5.0,
+          1.0
+        ],
+        [
+          5.0,
+          -3.0
+        ],
+        [
+          5.0,
+          -6.0
+        ]
+      ],
+      "zone_verdicts": [
+        {
+          "zone_index": 0,
+          "values_dn": [
+            -1.0,
+            -2.0,
+            2.0,
+            5.0,
+            5.0,
+            5.0
+          ],
+          "max_abs_dn": 5.0,
+          "guaranteed": false,
+          "violations": [
+            {
+              "frame": 4,
+              "residual_dn": 5.0,
+              "over_dn": 2.0
+            },
+            {
+              "frame": 5,
+              "residual_dn": 5.0,
+              "over_dn": 2.0
+            },
+            {
+              "frame": 6,
+              "residual_dn": 5.0,
+              "over_dn": 2.0
+            }
+          ]
+        },
+        {
+          "zone_index": 1,
+          "values_dn": [
+            -1.0,
+            -2.0,
+            1.0,
+            1.0,
+            -3.0,
+            -6.0
+          ],
+          "max_abs_dn": 6.0,
+          "guaranteed": false,
+          "violations": [
+            {
+              "frame": 6,
+              "residual_dn": -6.0,
+              "over_dn": 3.0
+            }
+          ]
+        }
+      ],
+      "guaranteed_zone_ids": [],
+      "violations": [
+        {
+          "zone_index": 0,
+          "frame": 4,
+          "residual_dn": 5.0,
+          "over_dn": 2.0
+        },
+        {
+          "zone_index": 0,
+          "frame": 5,
+          "residual_dn": 5.0,
+          "over_dn": 2.0
+        },
+        {
+          "zone_index": 0,
+          "frame": 6,
+          "residual_dn": 5.0,
+          "over_dn": 2.0
+        },
+        {
+          "zone_index": 1,
+          "frame": 6,
+          "residual_dn": -6.0,
+          "over_dn": 3.0
+        }
+      ],
+      "violation_checkpoints": 4,
+      "worst_over_dn": 3.0
+    },
+    {
+      "clears": 1,
+      "schedule": [
+        {
+          "gap": 1,
+          "after_frame": 1,
+          "clear_zone_id": "number",
+          "clear_zone_name": "号码白样区"
+        }
+      ],
+      "gap_zone_map": {
+        "1": "number"
+      },
+      "per_frame_residual_dn": [
+        [
+          -1.0,
+          -1.0
+        ],
+        [
+          -2.0,
+          -1.0
+        ],
+        [
+          2.0,
+          2.0
+        ],
+        [
+          5.0,
+          3.0
+        ],
+        [
+          5.0,
+          -1.0
+        ],
+        [
+          5.0,
+          -4.0
+        ]
+      ],
+      "zone_verdicts": [
+        {
+          "zone_index": 0,
+          "values_dn": [
+            -1.0,
+            -2.0,
+            2.0,
+            5.0,
+            5.0,
+            5.0
+          ],
+          "max_abs_dn": 5.0,
+          "guaranteed": false,
+          "violations": [
+            {
+              "frame": 4,
+              "residual_dn": 5.0,
+              "over_dn": 2.0
+            },
+            {
+              "frame": 5,
+              "residual_dn": 5.0,
+              "over_dn": 2.0
+            },
+            {
+              "frame": 6,
+              "residual_dn": 5.0,
+              "over_dn": 2.0
+            }
+          ]
+        },
+        {
+          "zone_index": 1,
+          "values_dn": [
+            -1.0,
+            -1.0,
+            2.0,
+            3.0,
+            -1.0,
+            -4.0
+          ],
+          "max_abs_dn": 4.0,
+          "guaranteed": false,
+          "violations": [
+            {
+              "frame": 6,
+              "residual_dn": -4.0,
+              "over_dn": 1.0
+            }
+          ]
+        }
+      ],
+      "guaranteed_zone_ids": [],
+      "violations": [
+        {
+          "zone_index": 0,
+          "frame": 4,
+          "residual_dn": 5.0,
+          "over_dn": 2.0
+        },
+        {
+          "zone_index": 0,
+          "frame": 5,
+          "residual_dn": 5.0,
+          "over_dn": 2.0
+        },
+        {
+          "zone_index": 0,
+          "frame": 6,
+          "residual_dn": 5.0,
+          "over_dn": 2.0
+        },
+        {
+          "zone_index": 1,
+          "frame": 6,
+          "residual_dn": -4.0,
+          "over_dn": 1.0
+        }
+      ],
+      "violation_checkpoints": 4,
+      "worst_over_dn": 2.0
+    },
+    {
+      "clears": 1,
+      "schedule": [
+        {
+          "gap": 2,
+          "after_frame": 2,
+          "clear_zone_id": "number",
+          "clear_zone_name": "号码白样区"
+        }
+      ],
+      "gap_zone_map": {
+        "2": "number"
+      },
+      "per_frame_residual_dn": [
+        [
+          -1.0,
+          -1.0
+        ],
+        [
+          -2.0,
+          -2.0
+        ],
+        [
+          2.0,
+          3.0
+        ],
+        [
+          5.0,
+          4.0
+        ],
+        [
+          5.0,
+          0.0
+        ],
+        [
+          5.0,
+          -3.0
+        ]
+      ],
+      "zone_verdicts": [
+        {
+          "zone_index": 0,
+          "values_dn": [
+            -1.0,
+            -2.0,
+            2.0,
+            5.0,
+            5.0,
+            5.0
+          ],
+          "max_abs_dn": 5.0,
+          "guaranteed": false,
+          "violations": [
+            {
+              "frame": 4,
+              "residual_dn": 5.0,
+              "over_dn": 2.0
+            },
+            {
+              "frame": 5,
+              "residual_dn": 5.0,
+              "over_dn": 2.0
+            },
+            {
+              "frame": 6,
+              "residual_dn": 5.0,
+              "over_dn": 2.0
+            }
+          ]
+        },
+        {
+          "zone_index": 1,
+          "values_dn": [
+            -1.0,
+            -2.0,
+            3.0,
+            4.0,
+            0.0,
+            -3.0
+          ],
+          "max_abs_dn": 4.0,
+          "guaranteed": false,
+          "violations": [
+            {
+              "frame": 4,
+              "residual_dn": 4.0,
+              "over_dn": 1.0
+            }
+          ]
+        }
+      ],
+      "guaranteed_zone_ids": [],
+      "violations": [
+        {
+          "zone_index": 0,
+          "frame": 4,
+          "residual_dn": 5.0,
+          "over_dn": 2.0
+        },
+        {
+          "zone_index": 0,
+          "frame": 5,
+          "residual_dn": 5.0,
+          "over_dn": 2.0
+        },
+        {
+          "zone_index": 0,
+          "frame": 6,
+          "residual_dn": 5.0,
+          "over_dn": 2.0
+        },
+        {
+          "zone_index": 1,
+          "frame": 4,
+          "residual_dn": 4.0,
+          "over_dn": 1.0
+        }
+      ],
+      "violation_checkpoints": 4,
+      "worst_over_dn": 2.0
+    },
+    {
+      "clears": 1,
+      "schedule": [
+        {
+          "gap": 2,
+          "after_frame": 2,
+          "clear_zone_id": "title",
+          "clear_zone_name": "标题白样区"
+        }
+      ],
+      "gap_zone_map": {
+        "2": "title"
+      },
+      "per_frame_residual_dn": [
+        [
+          -1.0,
+          -1.0
+        ],
+        [
+          -2.0,
+          -2.0
+        ],
+        [
+          4.0,
+          1.0
+        ],
+        [
+          7.0,
+          2.0
+        ],
+        [
+          7.0,
+          -2.0
+        ],
+        [
+          7.0,
+          -5.0
+        ]
+      ],
+      "zone_verdicts": [
+        {
+          "zone_index": 0,
+          "values_dn": [
+            -1.0,
+            -2.0,
+            4.0,
+            7.0,
+            7.0,
+            7.0
+          ],
+          "max_abs_dn": 7.0,
+          "guaranteed": false,
+          "violations": [
+            {
+              "frame": 3,
+              "residual_dn": 4.0,
+              "over_dn": 1.0
+            },
+            {
+              "frame": 4,
+              "residual_dn": 7.0,
+              "over_dn": 4.0
+            },
+            {
+              "frame": 5,
+              "residual_dn": 7.0,
+              "over_dn": 4.0
+            },
+            {
+              "frame": 6,
+              "residual_dn": 7.0,
+              "over_dn": 4.0
+            }
+          ]
+        },
+        {
+          "zone_index": 1,
+          "values_dn": [
+            -1.0,
+            -2.0,
+            1.0,
+            2.0,
+            -2.0,
+            -5.0
+          ],
+          "max_abs_dn": 5.0,
+          "guaranteed": false,
+          "violations": [
+            {
+              "frame": 6,
+              "residual_dn": -5.0,
+              "over_dn": 2.0
+            }
+          ]
+        }
+      ],
+      "guaranteed_zone_ids": [],
+      "violations": [
+        {
+          "zone_index": 0,
+          "frame": 3,
+          "residual_dn": 4.0,
+          "over_dn": 1.0
+        },
+        {
+          "zone_index": 0,
+          "frame": 4,
+          "residual_dn": 7.0,
+          "over_dn": 4.0
+        },
+        {
+          "zone_index": 0,
+          "frame": 5,
+          "residual_dn": 7.0,
+          "over_dn": 4.0
+        },
+        {
+          "zone_index": 0,
+          "frame": 6,
+          "residual_dn": 7.0,
+          "over_dn": 4.0
+        },
+        {
+          "zone_index": 1,
+          "frame": 6,
+          "residual_dn": -5.0,
+          "over_dn": 2.0
+        }
+      ],
+      "violation_checkpoints": 5,
+      "worst_over_dn": 4.0
+    },
+    {
+      "clears": 1,
+      "schedule": [
+        {
+          "gap": 4,
+          "after_frame": 4,
+          "clear_zone_id": "number",
+          "clear_zone_name": "号码白样区"
+        }
+      ],
+      "gap_zone_map": {
+        "4": "number"
+      },
+      "per_frame_residual_dn": [
+        [
+          -1.0,
+          -1.0
+        ],
+        [
+          -2.0,
+          -2.0
+        ],
+        [
+          2.0,
+          1.0
+        ],
+        [
+          5.0,
+          2.0
+        ],
+        [
+          5.0,
+          -4.0
+        ],
+        [
+          5.0,
+          -7.0
+        ]
+      ],
+      "zone_verdicts": [
+        {
+          "zone_index": 0,
+          "values_dn": [
+            -1.0,
+            -2.0,
+            2.0,
+            5.0,
+            5.0,
+            5.0
+          ],
+          "max_abs_dn": 5.0,
+          "guaranteed": false,
+          "violations": [
+            {
+              "frame": 4,
+              "residual_dn": 5.0,
+              "over_dn": 2.0
+            },
+            {
+              "frame": 5,
+              "residual_dn": 5.0,
+              "over_dn": 2.0
+            },
+            {
+              "frame": 6,
+              "residual_dn": 5.0,
+              "over_dn": 2.0
+            }
+          ]
+        },
+        {
+          "zone_index": 1,
+          "values_dn": [
+            -1.0,
+            -2.0,
+            1.0,
+            2.0,
+            -4.0,
+            -7.0
+          ],
+          "max_abs_dn": 7.0,
+          "guaranteed": false,
+          "violations": [
+            {
+              "frame": 5,
+              "residual_dn": -4.0,
+              "over_dn": 1.0
+            },
+            {
+              "frame": 6,
+              "residual_dn": -7.0,
+              "over_dn": 4.0
+            }
+          ]
+        }
+      ],
+      "guaranteed_zone_ids": [],
+      "violations": [
+        {
+          "zone_index": 0,
+          "frame": 4,
+          "residual_dn": 5.0,
+          "over_dn": 2.0
+        },
+        {
+          "zone_index": 0,
+          "frame": 5,
+          "residual_dn": 5.0,
+          "over_dn": 2.0
+        },
+        {
+          "zone_index": 0,
+          "frame": 6,
+          "residual_dn": 5.0,
+          "over_dn": 2.0
+        },
+        {
+          "zone_index": 1,
+          "frame": 5,
+          "residual_dn": -4.0,
+          "over_dn": 1.0
+        },
+        {
+          "zone_index": 1,
+          "frame": 6,
+          "residual_dn": -7.0,
+          "over_dn": 4.0
+        }
+      ],
+      "violation_checkpoints": 5,
+      "worst_over_dn": 4.0
+    },
+    {
+      "clears": 2,
+      "schedule": [
+        {
+          "gap": 1,
+          "after_frame": 1,
+          "clear_zone_id": "title",
+          "clear_zone_name": "标题白样区"
+        },
+        {
+          "gap": 4,
+          "after_frame": 4,
+          "clear_zone_id": "title",
+          "clear_zone_name": "标题白样区"
+        }
+      ],
+      "gap_zone_map": {
+        "1": "title",
+        "4": "title"
+      },
+      "per_frame_residual_dn": [
+        [
+          -1.0,
+          -1.0
+        ],
+        [
+          -1.0,
+          -2.0
+        ],
+        [
+          3.0,
+          1.0
+        ],
+        [
+          6.0,
+          2.0
+        ],
+        [
+          0.0,
+          -2.0
+        ],
+        [
+          0.0,
+          -5.0
+        ]
+      ],
+      "zone_verdicts": [
+        {
+          "zone_index": 0,
+          "values_dn": [
+            -1.0,
+            -1.0,
+            3.0,
+            6.0,
+            0.0,
+            0.0
+          ],
+          "max_abs_dn": 6.0,
+          "guaranteed": false,
+          "violations": [
+            {
+              "frame": 4,
+              "residual_dn": 6.0,
+              "over_dn": 3.0
+            }
+          ]
+        },
+        {
+          "zone_index": 1,
+          "values_dn": [
+            -1.0,
+            -2.0,
+            1.0,
+            2.0,
+            -2.0,
+            -5.0
+          ],
+          "max_abs_dn": 5.0,
+          "guaranteed": false,
+          "violations": [
+            {
+              "frame": 6,
+              "residual_dn": -5.0,
+              "over_dn": 2.0
+            }
+          ]
+        }
+      ],
+      "guaranteed_zone_ids": [],
+      "violations": [
+        {
+          "zone_index": 0,
+          "frame": 4,
+          "residual_dn": 6.0,
+          "over_dn": 3.0
+        },
+        {
+          "zone_index": 1,
+          "frame": 6,
+          "residual_dn": -5.0,
+          "over_dn": 2.0
+        }
+      ],
+      "violation_checkpoints": 2,
+      "worst_over_dn": 3.0
+    },
+    {
+      "clears": 2,
+      "schedule": [
+        {
+          "gap": 1,
+          "after_frame": 1,
+          "clear_zone_id": "number",
+          "clear_zone_name": "号码白样区"
+        },
+        {
+          "gap": 4,
+          "after_frame": 4,
+          "clear_zone_id": "title",
+          "clear_zone_name": "标题白样区"
+        }
+      ],
+      "gap_zone_map": {
+        "1": "number",
+        "4": "title"
+      },
+      "per_frame_residual_dn": [
+        [
+          -1.0,
+          -1.0
+        ],
+        [
+          -2.0,
+          -1.0
+        ],
+        [
+          2.0,
+          2.0
+        ],
+        [
+          5.0,
+          3.0
+        ],
+        [
+          0.0,
+          -1.0
+        ],
+        [
+          0.0,
+          -4.0
+        ]
+      ],
+      "zone_verdicts": [
+        {
+          "zone_index": 0,
+          "values_dn": [
+            -1.0,
+            -2.0,
+            2.0,
+            5.0,
+            0.0,
+            0.0
+          ],
+          "max_abs_dn": 5.0,
+          "guaranteed": false,
+          "violations": [
+            {
+              "frame": 4,
+              "residual_dn": 5.0,
+              "over_dn": 2.0
+            }
+          ]
+        },
+        {
+          "zone_index": 1,
+          "values_dn": [
+            -1.0,
+            -1.0,
+            2.0,
+            3.0,
+            -1.0,
+            -4.0
+          ],
+          "max_abs_dn": 4.0,
+          "guaranteed": false,
+          "violations": [
+            {
+              "frame": 6,
+              "residual_dn": -4.0,
+              "over_dn": 1.0
+            }
+          ]
+        }
+      ],
+      "guaranteed_zone_ids": [],
+      "violations": [
+        {
+          "zone_index": 0,
+          "frame": 4,
+          "residual_dn": 5.0,
+          "over_dn": 2.0
+        },
+        {
+          "zone_index": 1,
+          "frame": 6,
+          "residual_dn": -4.0,
+          "over_dn": 1.0
+        }
+      ],
+      "violation_checkpoints": 2,
+      "worst_over_dn": 2.0
+    },
+    {
+      "clears": 2,
+      "schedule": [
+        {
+          "gap": 2,
+          "after_frame": 2,
+          "clear_zone_id": "number",
+          "clear_zone_name": "号码白样区"
+        },
+        {
+          "gap": 4,
+          "after_frame": 4,
+          "clear_zone_id": "title",
+          "clear_zone_name": "标题白样区"
+        }
+      ],
+      "gap_zone_map": {
+        "2": "number",
+        "4": "title"
+      },
+      "per_frame_residual_dn": [
+        [
+          -1.0,
+          -1.0
+        ],
+        [
+          -2.0,
+          -2.0
+        ],
+        [
+          2.0,
+          3.0
+        ],
+        [
+          5.0,
+          4.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -3.0
+        ]
+      ],
+      "zone_verdicts": [
+        {
+          "zone_index": 0,
+          "values_dn": [
+            -1.0,
+            -2.0,
+            2.0,
+            5.0,
+            0.0,
+            0.0
+          ],
+          "max_abs_dn": 5.0,
+          "guaranteed": false,
+          "violations": [
+            {
+              "frame": 4,
+              "residual_dn": 5.0,
+              "over_dn": 2.0
+            }
+          ]
+        },
+        {
+          "zone_index": 1,
+          "values_dn": [
+            -1.0,
+            -2.0,
+            3.0,
+            4.0,
+            0.0,
+            -3.0
+          ],
+          "max_abs_dn": 4.0,
+          "guaranteed": false,
+          "violations": [
+            {
+              "frame": 4,
+              "residual_dn": 4.0,
+              "over_dn": 1.0
+            }
+          ]
+        }
+      ],
+      "guaranteed_zone_ids": [],
+      "violations": [
+        {
+          "zone_index": 0,
+          "frame": 4,
+          "residual_dn": 5.0,
+          "over_dn": 2.0
+        },
+        {
+          "zone_index": 1,
+          "frame": 4,
+          "residual_dn": 4.0,
+          "over_dn": 1.0
+        }
+      ],
+      "violation_checkpoints": 2,
+      "worst_over_dn": 2.0
+    },
+    {
+      "clears": 2,
+      "schedule": [
+        {
+          "gap": 2,
+          "after_frame": 2,
+          "clear_zone_id": "title",
+          "clear_zone_name": "标题白样区"
+        },
+        {
+          "gap": 4,
+          "after_frame": 4,
+          "clear_zone_id": "title",
+          "clear_zone_name": "标题白样区"
+        }
+      ],
+      "gap_zone_map": {
+        "2": "title",
+        "4": "title"
+      },
+      "per_frame_residual_dn": [
+        [
+          -1.0,
+          -1.0
+        ],
+        [
+          -2.0,
+          -2.0
+        ],
+        [
+          4.0,
+          1.0
+        ],
+        [
+          7.0,
+          2.0
+        ],
+        [
+          0.0,
+          -2.0
+        ],
+        [
+          0.0,
+          -5.0
+        ]
+      ],
+      "zone_verdicts": [
+        {
+          "zone_index": 0,
+          "values_dn": [
+            -1.0,
+            -2.0,
+            4.0,
+            7.0,
+            0.0,
+            0.0
+          ],
+          "max_abs_dn": 7.0,
+          "guaranteed": false,
+          "violations": [
+            {
+              "frame": 3,
+              "residual_dn": 4.0,
+              "over_dn": 1.0
+            },
+            {
+              "frame": 4,
+              "residual_dn": 7.0,
+              "over_dn": 4.0
+            }
+          ]
+        },
+        {
+          "zone_index": 1,
+          "values_dn": [
+            -1.0,
+            -2.0,
+            1.0,
+            2.0,
+            -2.0,
+            -5.0
+          ],
+          "max_abs_dn": 5.0,
+          "guaranteed": false,
+          "violations": [
+            {
+              "frame": 6,
+              "residual_dn": -5.0,
+              "over_dn": 2.0
+            }
+          ]
+        }
+      ],
+      "guaranteed_zone_ids": [],
+      "violations": [
+        {
+          "zone_index": 0,
+          "frame": 3,
+          "residual_dn": 4.0,
+          "over_dn": 1.0
+        },
+        {
+          "zone_index": 0,
+          "frame": 4,
+          "residual_dn": 7.0,
+          "over_dn": 4.0
+        },
+        {
+          "zone_index": 1,
+          "frame": 6,
+          "residual_dn": -5.0,
+          "over_dn": 2.0
+        }
+      ],
+      "violation_checkpoints": 3,
+      "worst_over_dn": 4.0
+    },
+    {
+      "clears": 2,
+      "schedule": [
+        {
+          "gap": 1,
+          "after_frame": 1,
+          "clear_zone_id": "title",
+          "clear_zone_name": "标题白样区"
+        },
+        {
+          "gap": 5,
+          "after_frame": 5,
+          "clear_zone_id": "title",
+          "clear_zone_name": "标题白样区"
+        }
+      ],
+      "gap_zone_map": {
+        "1": "title",
+        "5": "title"
+      },
+      "per_frame_residual_dn": [
+        [
+          -1.0,
+          -1.0
+        ],
+        [
+          -1.0,
+          -2.0
+        ],
+        [
+          3.0,
+          1.0
+        ],
+        [
+          6.0,
+          2.0
+        ],
+        [
+          6.0,
+          -2.0
+        ],
+        [
+          0.0,
+          -5.0
+        ]
+      ],
+      "zone_verdicts": [
+        {
+          "zone_index": 0,
+          "values_dn": [
+            -1.0,
+            -1.0,
+            3.0,
+            6.0,
+            6.0,
+            0.0
+          ],
+          "max_abs_dn": 6.0,
+          "guaranteed": false,
+          "violations": [
+            {
+              "frame": 4,
+              "residual_dn": 6.0,
+              "over_dn": 3.0
+            },
+            {
+              "frame": 5,
+              "residual_dn": 6.0,
+              "over_dn": 3.0
+            }
+          ]
+        },
+        {
+          "zone_index": 1,
+          "values_dn": [
+            -1.0,
+            -2.0,
+            1.0,
+            2.0,
+            -2.0,
+            -5.0
+          ],
+          "max_abs_dn": 5.0,
+          "guaranteed": false,
+          "violations": [
+            {
+              "frame": 6,
+              "residual_dn": -5.0,
+              "over_dn": 2.0
+            }
+          ]
+        }
+      ],
+      "guaranteed_zone_ids": [],
+      "violations": [
+        {
+          "zone_index": 0,
+          "frame": 4,
+          "residual_dn": 6.0,
+          "over_dn": 3.0
+        },
+        {
+          "zone_index": 0,
+          "frame": 5,
+          "residual_dn": 6.0,
+          "over_dn": 3.0
+        },
+        {
+          "zone_index": 1,
+          "frame": 6,
+          "residual_dn": -5.0,
+          "over_dn": 2.0
+        }
+      ],
+      "violation_checkpoints": 3,
+      "worst_over_dn": 3.0
+    },
+    {
+      "clears": 2,
+      "schedule": [
+        {
+          "gap": 3,
+          "after_frame": 3,
+          "clear_zone_id": "number",
+          "clear_zone_name": "号码白样区"
+        },
+        {
+          "gap": 5,
+          "after_frame": 5,
+          "clear_zone_id": "title",
+          "clear_zone_name": "标题白样区"
+        }
+      ],
+      "gap_zone_map": {
+        "3": "number",
+        "5": "title"
+      },
+      "per_frame_residual_dn": [
+        [
+          -1.0,
+          -1.0
+        ],
+        [
+          -2.0,
+          -2.0
+        ],
+        [
+          2.0,
+          1.0
+        ],
+        [
+          5.0,
+          1.0
+        ],
+        [
+          5.0,
+          -3.0
+        ],
+        [
+          0.0,
+          -6.0
+        ]
+      ],
+      "zone_verdicts": [
+        {
+          "zone_index": 0,
+          "values_dn": [
+            -1.0,
+            -2.0,
+            2.0,
+            5.0,
+            5.0,
+            0.0
+          ],
+          "max_abs_dn": 5.0,
+          "guaranteed": false,
+          "violations": [
+            {
+              "frame": 4,
+              "residual_dn": 5.0,
+              "over_dn": 2.0
+            },
+            {
+              "frame": 5,
+              "residual_dn": 5.0,
+              "over_dn": 2.0
+            }
+          ]
+        },
+        {
+          "zone_index": 1,
+          "values_dn": [
+            -1.0,
+            -2.0,
+            1.0,
+            1.0,
+            -3.0,
+            -6.0
+          ],
+          "max_abs_dn": 6.0,
+          "guaranteed": false,
+          "violations": [
+            {
+              "frame": 6,
+              "residual_dn": -6.0,
+              "over_dn": 3.0
+            }
+          ]
+        }
+      ],
+      "guaranteed_zone_ids": [],
+      "violations": [
+        {
+          "zone_index": 0,
+          "frame": 4,
+          "residual_dn": 5.0,
+          "over_dn": 2.0
+        },
+        {
+          "zone_index": 0,
+          "frame": 5,
+          "residual_dn": 5.0,
+          "over_dn": 2.0
+        },
+        {
+          "zone_index": 1,
+          "frame": 6,
+          "residual_dn": -6.0,
+          "over_dn": 3.0
+        }
+      ],
+      "violation_checkpoints": 3,
+      "worst_over_dn": 3.0
+    },
+    {
+      "clears": 2,
+      "schedule": [
+        {
+          "gap": 1,
+          "after_frame": 1,
+          "clear_zone_id": "number",
+          "clear_zone_name": "号码白样区"
+        },
+        {
+          "gap": 5,
+          "after_frame": 5,
+          "clear_zone_id": "title",
+          "clear_zone_name": "标题白样区"
+        }
+      ],
+      "gap_zone_map": {
+        "1": "number",
+        "5": "title"
+      },
+      "per_frame_residual_dn": [
+        [
+          -1.0,
+          -1.0
+        ],
+        [
+          -2.0,
+          -1.0
+        ],
+        [
+          2.0,
+          2.0
+        ],
+        [
+          5.0,
+          3.0
+        ],
+        [
+          5.0,
+          -1.0
+        ],
+        [
+          0.0,
+          -4.0
+        ]
+      ],
+      "zone_verdicts": [
+        {
+          "zone_index": 0,
+          "values_dn": [
+            -1.0,
+            -2.0,
+            2.0,
+            5.0,
+            5.0,
+            0.0
+          ],
+          "max_abs_dn": 5.0,
+          "guaranteed": false,
+          "violations": [
+            {
+              "frame": 4,
+              "residual_dn": 5.0,
+              "over_dn": 2.0
+            },
+            {
+              "frame": 5,
+              "residual_dn": 5.0,
+              "over_dn": 2.0
+            }
+          ]
+        },
+        {
+          "zone_index": 1,
+          "values_dn": [
+            -1.0,
+            -1.0,
+            2.0,
+            3.0,
+            -1.0,
+            -4.0
+          ],
+          "max_abs_dn": 4.0,
+          "guaranteed": false,
+          "violations": [
+            {
+              "frame": 6,
+              "residual_dn": -4.0,
+              "over_dn": 1.0
+            }
+          ]
+        }
+      ],
+      "guaranteed_zone_ids": [],
+      "violations": [
+        {
+          "zone_index": 0,
+          "frame": 4,
+          "residual_dn": 5.0,
+          "over_dn": 2.0
+        },
+        {
+          "zone_index": 0,
+          "frame": 5,
+          "residual_dn": 5.0,
+          "over_dn": 2.0
+        },
+        {
+          "zone_index": 1,
+          "frame": 6,
+          "residual_dn": -4.0,
+          "over_dn": 1.0
+        }
+      ],
+      "violation_checkpoints": 3,
+      "worst_over_dn": 2.0
+    },
+    {
+      "clears": 2,
+      "schedule": [
+        {
+          "gap": 2,
+          "after_frame": 2,
+          "clear_zone_id": "number",
+          "clear_zone_name": "号码白样区"
+        },
+        {
+          "gap": 5,
+          "after_frame": 5,
+          "clear_zone_id": "title",
+          "clear_zone_name": "标题白样区"
+        }
+      ],
+      "gap_zone_map": {
+        "2": "number",
+        "5": "title"
+      },
+      "per_frame_residual_dn": [
+        [
+          -1.0,
+          -1.0
+        ],
+        [
+          -2.0,
+          -2.0
+        ],
+        [
+          2.0,
+          3.0
+        ],
+        [
+          5.0,
+          4.0
+        ],
+        [
+          5.0,
+          0.0
+        ],
+        [
+          0.0,
+          -3.0
+        ]
+      ],
+      "zone_verdicts": [
+        {
+          "zone_index": 0,
+          "values_dn": [
+            -1.0,
+            -2.0,
+            2.0,
+            5.0,
+            5.0,
+            0.0
+          ],
+          "max_abs_dn": 5.0,
+          "guaranteed": false,
+          "violations": [
+            {
+              "frame": 4,
+              "residual_dn": 5.0,
+              "over_dn": 2.0
+            },
+            {
+              "frame": 5,
+              "residual_dn": 5.0,
+              "over_dn": 2.0
+            }
+          ]
+        },
+        {
+          "zone_index": 1,
+          "values_dn": [
+            -1.0,
+            -2.0,
+            3.0,
+            4.0,
+            0.0,
+            -3.0
+          ],
+          "max_abs_dn": 4.0,
+          "guaranteed": false,
+          "violations": [
+            {
+              "frame": 4,
+              "residual_dn": 4.0,
+              "over_dn": 1.0
+            }
+          ]
+        }
+      ],
+      "guaranteed_zone_ids": [],
+      "violations": [
+        {
+          "zone_index": 0,
+          "frame": 4,
+          "residual_dn": 5.0,
+          "over_dn": 2.0
+        },
+        {
+          "zone_index": 0,
+          "frame": 5,
+          "residual_dn": 5.0,
+          "over_dn": 2.0
+        },
+        {
+          "zone_index": 1,
+          "frame": 4,
+          "residual_dn": 4.0,
+          "over_dn": 1.0
+        }
+      ],
+      "violation_checkpoints": 3,
+      "worst_over_dn": 2.0
+    },
+    {
+      "clears": 2,
+      "schedule": [
+        {
+          "gap": 2,
+          "after_frame": 2,
+          "clear_zone_id": "title",
+          "clear_zone_name": "标题白样区"
+        },
+        {
+          "gap": 5,
+          "after_frame": 5,
+          "clear_zone_id": "title",
+          "clear_zone_name": "标题白样区"
+        }
+      ],
+      "gap_zone_map": {
+        "2": "title",
+        "5": "title"
+      },
+      "per_frame_residual_dn": [
+        [
+          -1.0,
+          -1.0
+        ],
+        [
+          -2.0,
+          -2.0
+        ],
+        [
+          4.0,
+          1.0
+        ],
+        [
+          7.0,
+          2.0
+        ],
+        [
+          7.0,
+          -2.0
+        ],
+        [
+          0.0,
+          -5.0
+        ]
+      ],
+      "zone_verdicts": [
+        {
+          "zone_index": 0,
+          "values_dn": [
+            -1.0,
+            -2.0,
+            4.0,
+            7.0,
+            7.0,
+            0.0
+          ],
+          "max_abs_dn": 7.0,
+          "guaranteed": false,
+          "violations": [
+            {
+              "frame": 3,
+              "residual_dn": 4.0,
+              "over_dn": 1.0
+            },
+            {
+              "frame": 4,
+              "residual_dn": 7.0,
+              "over_dn": 4.0
+            },
+            {
+              "frame": 5,
+              "residual_dn": 7.0,
+              "over_dn": 4.0
+            }
+          ]
+        },
+        {
+          "zone_index": 1,
+          "values_dn": [
+            -1.0,
+            -2.0,
+            1.0,
+            2.0,
+            -2.0,
+            -5.0
+          ],
+          "max_abs_dn": 5.0,
+          "guaranteed": false,
+          "violations": [
+            {
+              "frame": 6,
+              "residual_dn": -5.0,
+              "over_dn": 2.0
+            }
+          ]
+        }
+      ],
+      "guaranteed_zone_ids": [],
+      "violations": [
+        {
+          "zone_index": 0,
+          "frame": 3,
+          "residual_dn": 4.0,
+          "over_dn": 1.0
+        },
+        {
+          "zone_index": 0,
+          "frame": 4,
+          "residual_dn": 7.0,
+          "over_dn": 4.0
+        },
+        {
+          "zone_index": 0,
+          "frame": 5,
+          "residual_dn": 7.0,
+          "over_dn": 4.0
+        },
+        {
+          "zone_index": 1,
+          "frame": 6,
+          "residual_dn": -5.0,
+          "over_dn": 2.0
+        }
+      ],
+      "violation_checkpoints": 4,
+      "worst_over_dn": 4.0
+    },
+    {
+      "clears": 2,
+      "schedule": [
+        {
+          "gap": 1,
+          "after_frame": 1,
+          "clear_zone_id": "number",
+          "clear_zone_name": "号码白样区"
+        },
+        {
+          "gap": 3,
+          "after_frame": 3,
+          "clear_zone_id": "number",
+          "clear_zone_name": "号码白样区"
+        }
+      ],
+      "gap_zone_map": {
+        "1": "number",
+        "3": "number"
+      },
+      "per_frame_residual_dn": [
+        [
+          -1.0,
+          -1.0
+        ],
+        [
+          -2.0,
+          -1.0
+        ],
+        [
+          2.0,
+          2.0
+        ],
+        [
+          5.0,
+          1.0
+        ],
+        [
+          5.0,
+          -3.0
+        ],
+        [
+          5.0,
+          -6.0
+        ]
+      ],
+      "zone_verdicts": [
+        {
+          "zone_index": 0,
+          "values_dn": [
+            -1.0,
+            -2.0,
+            2.0,
+            5.0,
+            5.0,
+            5.0
+          ],
+          "max_abs_dn": 5.0,
+          "guaranteed": false,
+          "violations": [
+            {
+              "frame": 4,
+              "residual_dn": 5.0,
+              "over_dn": 2.0
+            },
+            {
+              "frame": 5,
+              "residual_dn": 5.0,
+              "over_dn": 2.0
+            },
+            {
+              "frame": 6,
+              "residual_dn": 5.0,
+              "over_dn": 2.0
+            }
+          ]
+        },
+        {
+          "zone_index": 1,
+          "values_dn": [
+            -1.0,
+            -1.0,
+            2.0,
+            1.0,
+            -3.0,
+            -6.0
+          ],
+          "max_abs_dn": 6.0,
+          "guaranteed": false,
+          "violations": [
+            {
+              "frame": 6,
+              "residual_dn": -6.0,
+              "over_dn": 3.0
+            }
+          ]
+        }
+      ],
+      "guaranteed_zone_ids": [],
+      "violations": [
+        {
+          "zone_index": 0,
+          "frame": 4,
+          "residual_dn": 5.0,
+          "over_dn": 2.0
+        },
+        {
+          "zone_index": 0,
+          "frame": 5,
+          "residual_dn": 5.0,
+          "over_dn": 2.0
+        },
+        {
+          "zone_index": 0,
+          "frame": 6,
+          "residual_dn": 5.0,
+          "over_dn": 2.0
+        },
+        {
+          "zone_index": 1,
+          "frame": 6,
+          "residual_dn": -6.0,
+          "over_dn": 3.0
+        }
+      ],
+      "violation_checkpoints": 4,
+      "worst_over_dn": 3.0
+    },
+    {
+      "clears": 2,
+      "schedule": [
+        {
+          "gap": 1,
+          "after_frame": 1,
+          "clear_zone_id": "title",
+          "clear_zone_name": "标题白样区"
+        },
+        {
+          "gap": 3,
+          "after_frame": 3,
+          "clear_zone_id": "number",
+          "clear_zone_name": "号码白样区"
+        }
+      ],
+      "gap_zone_map": {
+        "1": "title",
+        "3": "number"
+      },
+      "per_frame_residual_dn": [
+        [
+          -1.0,
+          -1.0
+        ],
+        [
+          -1.0,
+          -2.0
+        ],
+        [
+          3.0,
+          1.0
+        ],
+        [
+          6.0,
+          1.0
+        ],
+        [
+          6.0,
+          -3.0
+        ],
+        [
+          6.0,
+          -6.0
+        ]
+      ],
+      "zone_verdicts": [
+        {
+          "zone_index": 0,
+          "values_dn": [
+            -1.0,
+            -1.0,
+            3.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "max_abs_dn": 6.0,
+          "guaranteed": false,
+          "violations": [
+            {
+              "frame": 4,
+              "residual_dn": 6.0,
+              "over_dn": 3.0
+            },
+            {
+              "frame": 5,
+              "residual_dn": 6.0,
+              "over_dn": 3.0
+            },
+            {
+              "frame": 6,
+              "residual_dn": 6.0,
+              "over_dn": 3.0
+            }
+          ]
+        },
+        {
+          "zone_index": 1,
+          "values_dn": [
+            -1.0,
+            -2.0,
+            1.0,
+            1.0,
+            -3.0,
+            -6.0
+          ],
+          "max_abs_dn": 6.0,
+          "guaranteed": false,
+          "violations": [
+            {
+              "frame": 6,
+              "residual_dn": -6.0,
+              "over_dn": 3.0
+            }
+          ]
+        }
+      ],
+      "guaranteed_zone_ids": [],
+      "violations": [
+        {
+          "zone_index": 0,
+          "frame": 4,
+          "residual_dn": 6.0,
+          "over_dn": 3.0
+        },
+        {
+          "zone_index": 0,
+          "frame": 5,
+          "residual_dn": 6.0,
+          "over_dn": 3.0
+        },
+        {
+          "zone_index": 0,
+          "frame": 6,
+          "residual_dn": 6.0,
+          "over_dn": 3.0
+        },
+        {
+          "zone_index": 1,
+          "frame": 6,
+          "residual_dn": -6.0,
+          "over_dn": 3.0
+        }
+      ],
+      "violation_checkpoints": 4,
+      "worst_over_dn": 3.0
+    },
+    {
+      "clears": 2,
+      "schedule": [
+        {
+          "gap": 2,
+          "after_frame": 2,
+          "clear_zone_id": "number",
+          "clear_zone_name": "号码白样区"
+        },
+        {
+          "gap": 5,
+          "after_frame": 5,
+          "clear_zone_id": "number",
+          "clear_zone_name": "号码白样区"
+        }
+      ],
+      "gap_zone_map": {
+        "2": "number",
+        "5": "number"
+      },
+      "per_frame_residual_dn": [
+        [
+          -1.0,
+          -1.0
+        ],
+        [
+          -2.0,
+          -2.0
+        ],
+        [
+          2.0,
+          3.0
+        ],
+        [
+          5.0,
+          4.0
+        ],
+        [
+          5.0,
+          0.0
+        ],
+        [
+          5.0,
+          -3.0
+        ]
+      ],
+      "zone_verdicts": [
+        {
+          "zone_index": 0,
+          "values_dn": [
+            -1.0,
+            -2.0,
+            2.0,
+            5.0,
+            5.0,
+            5.0
+          ],
+          "max_abs_dn": 5.0,
+          "guaranteed": false,
+          "violations": [
+            {
+              "frame": 4,
+              "residual_dn": 5.0,
+              "over_dn": 2.0
+            },
+            {
+              "frame": 5,
+              "residual_dn": 5.0,
+              "over_dn": 2.0
+            },
+            {
+              "frame": 6,
+              "residual_dn": 5.0,
+              "over_dn": 2.0
+            }
+          ]
+        },
+        {
+          "zone_index": 1,
+          "values_dn": [
+            -1.0,
+            -2.0,
+            3.0,
+            4.0,
+            0.0,
+            -3.0
+          ],
+          "max_abs_dn": 4.0,
+          "guaranteed": false,
+          "violations": [
+            {
+              "frame": 4,
+              "residual_dn": 4.0,
+              "over_dn": 1.0
+            }
+          ]
+        }
+      ],
+      "guaranteed_zone_ids": [],
+      "violations": [
+        {
+          "zone_index": 0,
+          "frame": 4,
+          "residual_dn": 5.0,
+          "over_dn": 2.0
+        },
+        {
+          "zone_index": 0,
+          "frame": 5,
+          "residual_dn": 5.0,
+          "over_dn": 2.0
+        },
+        {
+          "zone_index": 0,
+          "frame": 6,
+          "residual_dn": 5.0,
+          "over_dn": 2.0
+        },
+        {
+          "zone_index": 1,
+          "frame": 4,
+          "residual_dn": 4.0,
+          "over_dn": 1.0
+        }
+      ],
+      "violation_checkpoints": 4,
+      "worst_over_dn": 2.0
+    },
+    {
+      "clears": 2,
+      "schedule": [
+        {
+          "gap": 1,
+          "after_frame": 1,
+          "clear_zone_id": "number",
+          "clear_zone_name": "号码白样区"
+        },
+        {
+          "gap": 4,
+          "after_frame": 4,
+          "clear_zone_id": "number",
+          "clear_zone_name": "号码白样区"
+        }
+      ],
+      "gap_zone_map": {
+        "1": "number",
+        "4": "number"
+      },
+      "per_frame_residual_dn": [
+        [
+          -1.0,
+          -1.0
+        ],
+        [
+          -2.0,
+          -1.0
+        ],
+        [
+          2.0,
+          2.0
+        ],
+        [
+          5.0,
+          3.0
+        ],
+        [
+          5.0,
+          -4.0
+        ],
+        [
+          5.0,
+          -7.0
+        ]
+      ],
+      "zone_verdicts": [
+        {
+          "zone_index": 0,
+          "values_dn": [
+            -1.0,
+            -2.0,
+            2.0,
+            5.0,
+            5.0,
+            5.0
+          ],
+          "max_abs_dn": 5.0,
+          "guaranteed": false,
+          "violations": [
+            {
+              "frame": 4,
+              "residual_dn": 5.0,
+              "over_dn": 2.0
+            },
+            {
+              "frame": 5,
+              "residual_dn": 5.0,
+              "over_dn": 2.0
+            },
+            {
+              "frame": 6,
+              "residual_dn": 5.0,
+              "over_dn": 2.0
+            }
+          ]
+        },
+        {
+          "zone_index": 1,
+          "values_dn": [
+            -1.0,
+            -1.0,
+            2.0,
+            3.0,
+            -4.0,
+            -7.0
+          ],
+          "max_abs_dn": 7.0,
+          "guaranteed": false,
+          "violations": [
+            {
+              "frame": 5,
+              "residual_dn": -4.0,
+              "over_dn": 1.0
+            },
+            {
+              "frame": 6,
+              "residual_dn": -7.0,
+              "over_dn": 4.0
+            }
+          ]
+        }
+      ],
+      "guaranteed_zone_ids": [],
+      "violations": [
+        {
+          "zone_index": 0,
+          "frame": 4,
+          "residual_dn": 5.0,
+          "over_dn": 2.0
+        },
+        {
+          "zone_index": 0,
+          "frame": 5,
+          "residual_dn": 5.0,
+          "over_dn": 2.0
+        },
+        {
+          "zone_index": 0,
+          "frame": 6,
+          "residual_dn": 5.0,
+          "over_dn": 2.0
+        },
+        {
+          "zone_index": 1,
+          "frame": 5,
+          "residual_dn": -4.0,
+          "over_dn": 1.0
+        },
+        {
+          "zone_index": 1,
+          "frame": 6,
+          "residual_dn": -7.0,
+          "over_dn": 4.0
+        }
+      ],
+      "violation_checkpoints": 5,
+      "worst_over_dn": 4.0
+    },
+    {
+      "clears": 2,
+      "schedule": [
+        {
+          "gap": 1,
+          "after_frame": 1,
+          "clear_zone_id": "title",
+          "clear_zone_name": "标题白样区"
+        },
+        {
+          "gap": 4,
+          "after_frame": 4,
+          "clear_zone_id": "number",
+          "clear_zone_name": "号码白样区"
+        }
+      ],
+      "gap_zone_map": {
+        "1": "title",
+        "4": "number"
+      },
+      "per_frame_residual_dn": [
+        [
+          -1.0,
+          -1.0
+        ],
+        [
+          -1.0,
+          -2.0
+        ],
+        [
+          3.0,
+          1.0
+        ],
+        [
+          6.0,
+          2.0
+        ],
+        [
+          6.0,
+          -4.0
+        ],
+        [
+          6.0,
+          -7.0
+        ]
+      ],
+      "zone_verdicts": [
+        {
+          "zone_index": 0,
+          "values_dn": [
+            -1.0,
+            -1.0,
+            3.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "max_abs_dn": 6.0,
+          "guaranteed": false,
+          "violations": [
+            {
+              "frame": 4,
+              "residual_dn": 6.0,
+              "over_dn": 3.0
+            },
+            {
+              "frame": 5,
+              "residual_dn": 6.0,
+              "over_dn": 3.0
+            },
+            {
+              "frame": 6,
+              "residual_dn": 6.0,
+              "over_dn": 3.0
+            }
+          ]
+        },
+        {
+          "zone_index": 1,
+          "values_dn": [
+            -1.0,
+            -2.0,
+            1.0,
+            2.0,
+            -4.0,
+            -7.0
+          ],
+          "max_abs_dn": 7.0,
+          "guaranteed": false,
+          "violations": [
+            {
+              "frame": 5,
+              "residual_dn": -4.0,
+              "over_dn": 1.0
+            },
+            {
+              "frame": 6,
+              "residual_dn": -7.0,
+              "over_dn": 4.0
+            }
+          ]
+        }
+      ],
+      "guaranteed_zone_ids": [],
+      "violations": [
+        {
+          "zone_index": 0,
+          "frame": 4,
+          "residual_dn": 6.0,
+          "over_dn": 3.0
+        },
+        {
+          "zone_index": 0,
+          "frame": 5,
+          "residual_dn": 6.0,
+          "over_dn": 3.0
+        },
+        {
+          "zone_index": 0,
+          "frame": 6,
+          "residual_dn": 6.0,
+          "over_dn": 3.0
+        },
+        {
+          "zone_index": 1,
+          "frame": 5,
+          "residual_dn": -4.0,
+          "over_dn": 1.0
+        },
+        {
+          "zone_index": 1,
+          "frame": 6,
+          "residual_dn": -7.0,
+          "over_dn": 4.0
+        }
+      ],
+      "violation_checkpoints": 5,
+      "worst_over_dn": 4.0
+    },
+    {
+      "clears": 2,
+      "schedule": [
+        {
+          "gap": 2,
+          "after_frame": 2,
+          "clear_zone_id": "number",
+          "clear_zone_name": "号码白样区"
+        },
+        {
+          "gap": 4,
+          "after_frame": 4,
+          "clear_zone_id": "number",
+          "clear_zone_name": "号码白样区"
+        }
+      ],
+      "gap_zone_map": {
+        "2": "number",
+        "4": "number"
+      },
+      "per_frame_residual_dn": [
+        [
+          -1.0,
+          -1.0
+        ],
+        [
+          -2.0,
+          -2.0
+        ],
+        [
+          2.0,
+          3.0
+        ],
+        [
+          5.0,
+          4.0
+        ],
+        [
+          5.0,
+          -4.0
+        ],
+        [
+          5.0,
+          -7.0
+        ]
+      ],
+      "zone_verdicts": [
+        {
+          "zone_index": 0,
+          "values_dn": [
+            -1.0,
+            -2.0,
+            2.0,
+            5.0,
+            5.0,
+            5.0
+          ],
+          "max_abs_dn": 5.0,
+          "guaranteed": false,
+          "violations": [
+            {
+              "frame": 4,
+              "residual_dn": 5.0,
+              "over_dn": 2.0
+            },
+            {
+              "frame": 5,
+              "residual_dn": 5.0,
+              "over_dn": 2.0
+            },
+            {
+              "frame": 6,
+              "residual_dn": 5.0,
+              "over_dn": 2.0
+            }
+          ]
+        },
+        {
+          "zone_index": 1,
+          "values_dn": [
+            -1.0,
+            -2.0,
+            3.0,
+            4.0,
+            -4.0,
+            -7.0
+          ],
+          "max_abs_dn": 7.0,
+          "guaranteed": false,
+          "violations": [
+            {
+              "frame": 4,
+              "residual_dn": 4.0,
+              "over_dn": 1.0
+            },
+            {
+              "frame": 5,
+              "residual_dn": -4.0,
+              "over_dn": 1.0
+            },
+            {
+              "frame": 6,
+              "residual_dn": -7.0,
+              "over_dn": 4.0
+            }
+          ]
+        }
+      ],
+      "guaranteed_zone_ids": [],
+      "violations": [
+        {
+          "zone_index": 0,
+          "frame": 4,
+          "residual_dn": 5.0,
+          "over_dn": 2.0
+        },
+        {
+          "zone_index": 0,
+          "frame": 5,
+          "residual_dn": 5.0,
+          "over_dn": 2.0
+        },
+        {
+          "zone_index": 0,
+          "frame": 6,
+          "residual_dn": 5.0,
+          "over_dn": 2.0
+        },
+        {
+          "zone_index": 1,
+          "frame": 4,
+          "residual_dn": 4.0,
+          "over_dn": 1.0
+        },
+        {
+          "zone_index": 1,
+          "frame": 5,
+          "residual_dn": -4.0,
+          "over_dn": 1.0
+        },
+        {
+          "zone_index": 1,
+          "frame": 6,
+          "residual_dn": -7.0,
+          "over_dn": 4.0
+        }
+      ],
+      "violation_checkpoints": 6,
+      "worst_over_dn": 4.0
+    },
+    {
+      "clears": 2,
+      "schedule": [
+        {
+          "gap": 2,
+          "after_frame": 2,
+          "clear_zone_id": "title",
+          "clear_zone_name": "标题白样区"
+        },
+        {
+          "gap": 4,
+          "after_frame": 4,
+          "clear_zone_id": "number",
+          "clear_zone_name": "号码白样区"
+        }
+      ],
+      "gap_zone_map": {
+        "2": "title",
+        "4": "number"
+      },
+      "per_frame_residual_dn": [
+        [
+          -1.0,
+          -1.0
+        ],
+        [
+          -2.0,
+          -2.0
+        ],
+        [
+          4.0,
+          1.0
+        ],
+        [
+          7.0,
+          2.0
+        ],
+        [
+          7.0,
+          -4.0
+        ],
+        [
+          7.0,
+          -7.0
+        ]
+      ],
+      "zone_verdicts": [
+        {
+          "zone_index": 0,
+          "values_dn": [
+            -1.0,
+            -2.0,
+            4.0,
+            7.0,
+            7.0,
+            7.0
+          ],
+          "max_abs_dn": 7.0,
+          "guaranteed": false,
+          "violations": [
+            {
+              "frame": 3,
+              "residual_dn": 4.0,
+              "over_dn": 1.0
+            },
+            {
+              "frame": 4,
+              "residual_dn": 7.0,
+              "over_dn": 4.0
+            },
+            {
+              "frame": 5,
+              "residual_dn": 7.0,
+              "over_dn": 4.0
+            },
+            {
+              "frame": 6,
+              "residual_dn": 7.0,
+              "over_dn": 4.0
+            }
+          ]
+        },
+        {
+          "zone_index": 1,
+          "values_dn": [
+            -1.0,
+            -2.0,
+            1.0,
+            2.0,
+            -4.0,
+            -7.0
+          ],
+          "max_abs_dn": 7.0,
+          "guaranteed": false,
+          "violations": [
+            {
+              "frame": 5,
+              "residual_dn": -4.0,
+              "over_dn": 1.0
+            },
+            {
+              "frame": 6,
+              "residual_dn": -7.0,
+              "over_dn": 4.0
+            }
+          ]
+        }
+      ],
+      "guaranteed_zone_ids": [],
+      "violations": [
+        {
+          "zone_index": 0,
+          "frame": 3,
+          "residual_dn": 4.0,
+          "over_dn": 1.0
+        },
+        {
+          "zone_index": 0,
+          "frame": 4,
+          "residual_dn": 7.0,
+          "over_dn": 4.0
+        },
+        {
+          "zone_index": 0,
+          "frame": 5,
+          "residual_dn": 7.0,
+          "over_dn": 4.0
+        },
+        {
+          "zone_index": 0,
+          "frame": 6,
+          "residual_dn": 7.0,
+          "over_dn": 4.0
+        },
+        {
+          "zone_index": 1,
+          "frame": 5,
+          "residual_dn": -4.0,
+          "over_dn": 1.0
+        },
+        {
+          "zone_index": 1,
+          "frame": 6,
+          "residual_dn": -7.0,
+          "over_dn": 4.0
+        }
+      ],
+      "violation_checkpoints": 6,
+      "worst_over_dn": 4.0
+    }
+  ],
+  "achievable_scope": {
+    "none": {
+      "guaranteed_zones": [],
+      "min_clears": 0,
+      "adopted_schedule": []
+    },
+    "title": {
+      "guaranteed_zones": [
+        "title"
+      ],
+      "min_clears": 1,
+      "adopted_schedule": [
+        {
+          "gap": 3,
+          "after_frame": 3,
+          "clear_zone_id": "title",
+          "clear_zone_name": "标题白样区"
+        }
+      ]
+    },
+    "number": {
+      "guaranteed_zones": [
+        "number"
+      ],
+      "min_clears": 1,
+      "adopted_schedule": [
+        {
+          "gap": 5,
+          "after_frame": 5,
+          "clear_zone_id": "number",
+          "clear_zone_name": "号码白样区"
+        }
+      ]
+    },
+    "title+number": {
+      "guaranteed_zones": [
+        "title",
+        "number"
+      ],
+      "min_clears": 2,
+      "adopted_schedule": [
+        {
+          "gap": 3,
+          "after_frame": 3,
+          "clear_zone_id": "title",
+          "clear_zone_name": "标题白样区"
+        },
+        {
+          "gap": 5,
+          "after_frame": 5,
+          "clear_zone_id": "number",
+          "clear_zone_name": "号码白样区"
+        }
+      ]
+    }
+  },
+  "adopted": {
+    "clears": 2,
+    "schedule": [
+      {
+        "gap": 3,
+        "after_frame": 3,
+        "clear_zone_id": "title",
+        "clear_zone_name": "标题白样区"
+      },
+      {
+        "gap": 5,
+        "after_frame": 5,
+        "clear_zone_id": "number",
+        "clear_zone_name": "号码白样区"
+      }
+    ],
+    "gap_zone_map": {
+      "3": "title",
+      "5": "number"
+    },
+    "per_frame_residual_dn": [
+      [
+        -1.0,
+        -1.0
+      ],
+      [
+        -2.0,
+        -2.0
+      ],
+      [
+        2.0,
+        1.0
+      ],
+      [
+        3.0,
+        2.0
+      ],
+      [
+        3.0,
+        -2.0
+      ],
+      [
+        3.0,
+        -3.0
+      ]
+    ],
+    "zone_verdicts": [
+      {
+        "zone_index": 0,
+        "values_dn": [
+          -1.0,
+          -2.0,
+          2.0,
+          3.0,
+          3.0,
+          3.0
+        ],
+        "max_abs_dn": 3.0,
+        "guaranteed": true,
+        "violations": []
+      },
+      {
+        "zone_index": 1,
+        "values_dn": [
+          -1.0,
+          -2.0,
+          1.0,
+          2.0,
+          -2.0,
+          -3.0
+        ],
+        "max_abs_dn": 3.0,
+        "guaranteed": true,
+        "violations": []
+      }
+    ],
+    "guaranteed_zone_ids": [
+      "title",
+      "number"
+    ],
+    "violations": [],
+    "violation_checkpoints": 0,
+    "worst_over_dn": 0.0
+  },
+  "all_zones_guaranteed": true,
+  "calibration_readings": [
+    {
+      "step": 1,
+      "image": "e3a150430b674f8187222082b99d2465.png",
+      "capture_id": "e3a150430b674f8187222082b99d2465",
+      "filename": "gsb93-step-1.png",
+      "wait_ms": 100,
+      "trial": 1,
+      "previous_pattern": "Full white",
+      "zones": [
+        {
+          "zone_id": "title",
+          "zone_name": "标题白样区",
+          "signed_mean_dn": -1.0
+        },
+        {
+          "zone_id": "number",
+          "zone_name": "号码白样区",
+          "signed_mean_dn": -1.0
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "image": "b40cd29893b24d4fa6383778d6799686.png",
+      "capture_id": "b40cd29893b24d4fa6383778d6799686",
+      "filename": "gsb93-step-2.png",
+      "wait_ms": 200,
+      "trial": 1,
+      "previous_pattern": "Full white",
+      "zones": [
+        {
+          "zone_id": "title",
+          "zone_name": "标题白样区",
+          "signed_mean_dn": -1.0
+        },
+        {
+          "zone_id": "number",
+          "zone_name": "号码白样区",
+          "signed_mean_dn": -1.0
+        }
+      ]
+    },
+    {
+      "step": 3,
+      "image": "01c98b9579c64c7f8ab2f82799ccf019.png",
+      "capture_id": "01c98b9579c64c7f8ab2f82799ccf019",
+      "filename": "gsb93-step-3.png",
+      "wait_ms": 300,
+      "trial": 1,
+      "previous_pattern": "Full white",
+      "zones": [
+        {
+          "zone_id": "title",
+          "zone_name": "标题白样区",
+          "signed_mean_dn": 4.0
+        },
+        {
+          "zone_id": "number",
+          "zone_name": "号码白样区",
+          "signed_mean_dn": 3.0
+        }
+      ]
+    },
+    {
+      "step": 4,
+      "image": "7eb73fd0a97d49bdaa6af9266bda5e50.png",
+      "capture_id": "7eb73fd0a97d49bdaa6af9266bda5e50",
+      "filename": "gsb93-step-4.png",
+      "wait_ms": 400,
+      "trial": 1,
+      "previous_pattern": "Full white",
+      "zones": [
+        {
+          "zone_id": "title",
+          "zone_name": "标题白样区",
+          "signed_mean_dn": 3.0
+        },
+        {
+          "zone_id": "number",
+          "zone_name": "号码白样区",
+          "signed_mean_dn": 1.0
+        }
+      ]
+    },
+    {
+      "step": 5,
+      "image": "939c89cac1bc48d28a5d26c782108d7e.png",
+      "capture_id": "939c89cac1bc48d28a5d26c782108d7e",
+      "filename": "gsb93-step-5.png",
+      "wait_ms": 500,
+      "trial": 1,
+      "previous_pattern": "Full white",
+      "zones": [
+        {
+          "zone_id": "title",
+          "zone_name": "标题白样区",
+          "signed_mean_dn": 0.0
+        },
+        {
+          "zone_id": "number",
+          "zone_name": "号码白样区",
+          "signed_mean_dn": -4.0
+        }
+      ]
+    },
+    {
+      "step": 6,
+      "image": "a23ea62a90ca4d74991adb11db1fcc77.png",
+      "capture_id": "a23ea62a90ca4d74991adb11db1fcc77",
+      "filename": "gsb93-step-6.png",
+      "wait_ms": 600,
+      "trial": 1,
+      "previous_pattern": "Full white",
+      "zones": [
+        {
+          "zone_id": "title",
+          "zone_name": "标题白样区",
+          "signed_mean_dn": 0.0
+        },
+        {
+          "zone_id": "number",
+          "zone_name": "号码白样区",
+          "signed_mean_dn": -3.0
+        }
+      ]
+    }
+  ],
+  "calibration_provenance": "本运行环境未预置原报告照片库；六帧样卡由 scripts/gsb93_pipeline.py 按任务给定坐标 (12,15)-(32,29)、(58,15)-(78,29) 与『暗正亮负』mean-DN 约定确定性生成（合成校准卡，增量表见 refresh_plan.increments_dn），并经 EInkBench 自有存储与测量数学复读。真实原报告可用 scripts/plan_cycle.py 对同一 data-root 中的原报告重测重解，坐标与规则不变。",
+  "gap_table": [
+    {
+      "gap_label_after_frame": "3",
+      "frame_just_written": "3",
+      "gap_id": "gap-3",
+      "clear_zone_id": "title",
+      "clear_zone_name": "标题白样区",
+      "controller_command": "LOCAL_CLEAR zone=title",
+      "effect": "Reset 标题白样区 sample zone residual to 0 DN",
+      "following_frame": "4"
+    },
+    {
+      "gap_label_after_frame": "5",
+      "frame_just_written": "5",
+      "gap_id": "gap-5",
+      "clear_zone_id": "number",
+      "clear_zone_name": "号码白样区",
+      "controller_command": "LOCAL_CLEAR zone=number",
+      "effect": "Reset 号码白样区 sample zone residual to 0 DN",
+      "following_frame": "6"
+    }
+  ],
+  "controller_script": {
+    "script_id": "eink-call-screen-cycle-gsb93",
+    "resident_scripts": 1,
+    "repeat": "Identical schedule every cycle; no per-round adaptation.",
+    "threshold_dn": 3.0,
+    "clear_gap_table": [
+      {
+        "gap": 3,
+        "after_frame": 3,
+        "clear_zone_id": "title",
+        "clear_zone_name": "标题白样区"
+      },
+      {
+        "gap": 5,
+        "after_frame": 5,
+        "clear_zone_id": "number",
+        "clear_zone_name": "号码白样区"
+      }
+    ],
+    "steps": [
+      {
+        "op": "WRITE_PAGE",
+        "frame": 1,
+        "page_order": 1,
+        "note": "Write fixed carousel page 1/6 in the fixed order"
+      },
+      {
+        "op": "WRITE_PAGE",
+        "frame": 2,
+        "page_order": 2,
+        "note": "Write fixed carousel page 2/6 in the fixed order"
+      },
+      {
+        "op": "WRITE_PAGE",
+        "frame": 3,
+        "page_order": 3,
+        "note": "Write fixed carousel page 3/6 in the fixed order"
+      },
+      {
+        "op": "LOCAL_CLEAR",
+        "gap_label": 3,
+        "after_frame": 3,
+        "before_frame": 4,
+        "zone_id": "title",
+        "zone_name": "标题白样区",
+        "command": "LOCAL_CLEAR zone=title",
+        "guard": "One gap, one clear, one zone; neighbouring clear gaps are never adjacent; at most two clears per cycle."
+      },
+      {
+        "op": "WRITE_PAGE",
+        "frame": 4,
+        "page_order": 4,
+        "note": "Write fixed carousel page 4/6 in the fixed order"
+      },
+      {
+        "op": "WRITE_PAGE",
+        "frame": 5,
+        "page_order": 5,
+        "note": "Write fixed carousel page 5/6 in the fixed order"
+      },
+      {
+        "op": "LOCAL_CLEAR",
+        "gap_label": 5,
+        "after_frame": 5,
+        "before_frame": 6,
+        "zone_id": "number",
+        "zone_name": "号码白样区",
+        "command": "LOCAL_CLEAR zone=number",
+        "guard": "One gap, one clear, one zone; neighbouring clear gaps are never adjacent; at most two clears per cycle."
+      },
+      {
+        "op": "WRITE_PAGE",
+        "frame": 6,
+        "page_order": 6,
+        "note": "Write fixed carousel page 6/6 in the fixed order"
+      },
+      {
+        "op": "END_OF_CYCLE_FULL_WHITE_RESET",
+        "after_frame": 6,
+        "wait_ms": null,
+        "command": "WAIT_FIXED_THEN_FULL_SCREEN_WHITE",
+        "requirement": "Fixed local wait then one full-screen white reset; both sample zones return to 0 DN before the next cycle. This reset is fixed and must not be relocated into a middle gap.",
+        "verify": "Both white sample zones read ~0 DN (within camera/DN noise)."
+      }
+    ],
+    "predicted_post_frame_residual_dn": {
+      "title": [
+        -1.0,
+        -2.0,
+        2.0,
+        3.0,
+        3.0,
+        3.0
+      ],
+      "number": [
+        -1.0,
+        -2.0,
+        1.0,
+        2.0,
+        -2.0,
+        -3.0
+      ]
+    },
+    "guaranteed_zone_ids": [
+      "title",
+      "number"
+    ],
+    "all_zones_guaranteed": true
+  }
+}
